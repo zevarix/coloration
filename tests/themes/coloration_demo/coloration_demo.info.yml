@@ -1,6 +1,6 @@
 name: 'Coloration Demo'
 type: theme
-description: 'Minimal reference documentation/blog subtheme proving Coloration works independently with zero PHP and zero Circuitfolio coupling.'
+description: 'Minimal reference documentation/blog subtheme proving Coloration works independently with zero PHP and zero flagship consumer subthemes coupling.'
 core_version_requirement: ^11.4 || ^12
 base theme: coloration
 

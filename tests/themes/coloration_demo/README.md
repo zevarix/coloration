@@ -6,7 +6,7 @@ top of [Coloration](../coloration/README.md) (`base theme: coloration`).
 
 ## What This Subtheme Proves
 
-1. **Complete independence from Circuitfolio:** Contains zero Circuitfolio
+1. **Complete independence from flagship consumer subthemes:** Contains zero flagship consumer subthemes
    classes, templates, typography, or layout assumptions. It implements a
    radically simple two-column documentation/blog shell using standard
    Coloration CSS custom properties (`--ground`, `--card`, `--sidebar`,

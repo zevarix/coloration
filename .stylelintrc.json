@@ -3,6 +3,7 @@
   "plugins": ["stylelint-order"],
   "rules": {
     "custom-property-pattern": null,
+    "layer-name-pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*)*$",
     "selector-class-pattern": null,
     "order/properties-alphabetical-order": null
   }
