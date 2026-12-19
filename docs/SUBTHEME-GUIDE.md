@@ -2,7 +2,7 @@
 
 Coloration is intentionally visually unopinionated. It owns the palette engine,
 token emission, zero-FOUC bootstrap, admin JSON import/export UI, and
-accessible switcher behavior — while your subtheme owns 100% of its layout,
+accessible switcher behavior, while your subtheme owns 100% of its layout,
 typography, spacing, and visual identity.
 
 You do **not** need to write any PHP to create a full-featured Coloration
@@ -73,6 +73,7 @@ zevarix:
   allow_visitor_mode_switch: true
   default_palette: my-brand-palette
   allow_visitor_palette_switch: true
+  allow_remote_catalog: false
   enabled_palettes:
     - my-brand-palette
     - slate

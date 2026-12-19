@@ -6,9 +6,9 @@ powered by the [Zevarix Themes](https://github.com/zevarix/themes) v2.0.0
 
 It gives any Drupal site or subtheme instant light, dark, and system appearance
 switching, multi-palette support, zero-FOUC first paint, strict offline JSON
-palette import/export in the Drupal admin UI, and non-blocking WCAG 2.2
-contrast advisories — with zero external HTTP calls, zero contrib module
-dependencies, and zero frontend build steps.
+palette import/export in the Drupal admin UI, a live specimen preview, and
+non-blocking WCAG 2.2 contrast advisories, with zero external HTTP calls by
+default, zero contrib module dependencies, and zero frontend build steps.
 
 
 ## Features
@@ -24,6 +24,14 @@ dependencies, and zero frontend build steps.
   v2.0.0 single-palette Workbench export (`*.themes.json`) or multi-palette
   collection pack (`themes.json`) directly in
   `/admin/appearance/settings/<theme>` without writing code or touching disk.
+- **Live admin specimen preview and modals:** Inspect typography, surfaces,
+  inputs, error states, tables, pop swatches, and semantic alerts across light
+  and dark modes before saving, with dismissible WCAG 2.2 contrast and JSON
+  export modals.
+- **Optional Zevarix Themes catalog import:** Disabled by default so Coloration
+  remains strictly offline (`allow_remote_catalog: false`); administrators can
+  opt in per theme to browse and import curated packs directly from
+  `zevarix/themes` on GitHub.
 - **Six bundled starter palettes:** Includes six original, MIT-licensed Nature
   and Materials palettes (`slate`, `brushed-aluminum`, `sonoran-dusk`,
   `alpine-lake`, `redwood`, `aged-copper`) ready out of the box.
@@ -68,9 +76,11 @@ and the companion `coloration_demo` reference subtheme.
 4. Expand **Import Zevarix Themes JSON palette** to paste JSON or upload any
    `.json` file exported from the
    [Zevarix Themes Workbench](https://themes.zevarix.com/workbench/) or
-   collection repository.
-5. Review non-blocking WCAG 2.2 contrast advisories and save configuration.
-   All settings export cleanly with `drush config:export`.
+   collection repository. Administrators may also opt into remote catalog
+   imports (`allow_remote_catalog: true`) to pull packs from `zevarix/themes`.
+5. Use the **Live palette preview** and dismissible **Inspect WCAG contrast** /
+   **Export JSON** modals to verify every surface and contrast pair, then save
+   configuration. All settings export cleanly with `drush config:export`.
 
 
 ## Local Quality Checks
