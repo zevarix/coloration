@@ -1,0 +1,206 @@
+# Coloration Subtheme Author Guide
+
+Coloration is intentionally visually unopinionated. It owns the palette engine,
+token emission, zero-FOUC bootstrap, admin JSON import/export UI, and
+accessible switcher behavior — while your subtheme owns 100% of its layout,
+typography, spacing, and visual identity.
+
+You do **not** need to write any PHP to create a full-featured Coloration
+subtheme.
+
+
+## 1. Minimal Subtheme File Layout
+
+```text
+my_subtheme/
+├── my_subtheme.info.yml
+├── my_subtheme.libraries.yml
+├── composer.json
+├── config/
+│   ├── install/
+│   │   └── my_subtheme.settings.yml
+│   └── schema/
+│       └── my_subtheme.schema.yml
+├── palettes/
+│   └── brand.themes.json          # Optional bundled palettes
+├── css/
+│   └── theme.css
+└── templates/
+    └── layout/
+        └── page.html.twig
+```
+
+
+## 2. Declare the Base Theme (`.info.yml`)
+
+```yaml
+name: My Subtheme
+type: theme
+description: 'Custom subtheme built on Coloration.'
+core_version_requirement: ^11.4 || ^12
+base theme: coloration
+
+libraries:
+  - my_subtheme/global
+```
+
+You may inherit Coloration's default regions (`header`, `primary_menu`,
+`breadcrumb`, `highlighted`, `help`, `content`, `sidebar_first`,
+`sidebar_second`, `footer`) or declare your own `regions:` map.
+
+
+## 3. Inherit Strict Configuration Schema (Required)
+
+Drupal does **not** automatically inherit theme configuration schemas from a
+base theme. Always add `config/schema/<subtheme>.schema.yml` extending
+`coloration.settings`:
+
+```yaml
+my_subtheme.settings:
+  type: coloration.settings
+  label: 'My Subtheme settings'
+  mapping:
+    # Optional subtheme-only settings go here.
+```
+
+Then provide sensible install defaults in
+`config/install/my_subtheme.settings.yml`:
+
+```yaml
+langcode: en
+zevarix:
+  default_mode: system
+  allow_visitor_mode_switch: true
+  default_palette: my-brand-palette
+  allow_visitor_palette_switch: true
+  enabled_palettes:
+    - my-brand-palette
+    - slate
+    - sonoran-dusk
+  custom_palettes: {}
+```
+
+
+## 4. Bundle Subtheme Palettes (`palettes/*.themes.json`)
+
+Drop any valid [Zevarix Themes v2.0.0](https://github.com/zevarix/themes) JSON
+pack file into `my_subtheme/palettes/*.themes.json`.
+
+Coloration automatically discovers palettes offline across three layers:
+
+1. Base theme `coloration/palettes/starter.themes.json`
+2. Subtheme `palettes/*.themes.json` along the theme inheritance chain
+3. Site-imported custom palettes stored in `<active_theme>.settings` under
+   `zevarix.custom_palettes`
+
+Every discovered file is validated fail-closed through `PaletteValidator`.
+Create or refine palettes visually in the
+[Zevarix Themes Workbench](https://themes.zevarix.com/workbench/) and drop the
+exported `*.themes.json` directly into `palettes/`.
+
+
+## 5. Consuming the Guaranteed CSS Token Contract
+
+Never hardcode palette hex colors in your subtheme CSS. Build on the guaranteed
+CSS custom properties emitted by Coloration on `:root` and
+`:root[data-coloration="<id>"][data-theme="light|dark"]`.
+
+### 20 Required Interface Tokens
+
+| Token | Role |
+| --- | --- |
+| `--ground` | Page background |
+| `--card` | Elevated card or surface background |
+| `--panel` | Inset panel, code block, or secondary surface |
+| `--ink` | Primary text and primary control background |
+| `--ink-2` | Secondary body text |
+| `--ink-3` | Muted metadata or caption text |
+| `--line` | Hairline border or divider |
+| `--line-2` | Stronger interactive control border |
+| `--sidebar` | Navigation, header chrome, or sidebar surface |
+| `--sidebar-2` | Hover or active navigation item surface |
+| `--sidebar-text` | Standard navigation text on `--sidebar` |
+| `--side-ink` | Primary sidebar foreground |
+| `--side-strong` | Emphasized sidebar brand or active label |
+| `--side-dim` | Muted sidebar foreground |
+| `--side-line` | Sidebar divider border |
+| `--track` | Inactive slider or progress track |
+| `--switch-off-bg` | Inactive toggle switch background |
+| `--on-ink` | Text/icon color placed on `--ink` or `--ink-hover` |
+| `--ink-hover` | Hover state for primary `--ink` controls |
+| `--detail` | Mode-specific subtle decorative detail |
+
+### 12 Required Semantic Status Tokens
+
+| Status | Foreground / Strong | Surface | Border / Accent |
+| --- | --- | --- | --- |
+| Error | `--red`, `--red-dark` | `--red-soft` | `--red` |
+| Warning | `--amber` | `--amber-bg` | `--amber-line` |
+| Success | `--green`, `--green-dark` | `--green-bg` | `--green` |
+| Info | `--info` | `--info-bg` | `--info-line` |
+
+### Decorative `pop` Swatches and Generated Aliases
+
+- `--pop-1`, `--pop-2`, ... — Mode-independent decorative swatches (illustrations,
+  chart accents, ornamental stripes). Never use `--pop-*` for status semantics
+  or unverified body text.
+- `--accent` (`var(--ink)`), `--accent-hover` (`var(--ink-hover)`), and
+  `--accent-soft` (`color-mix(in srgb, var(--ink) 9%, var(--card))`) —
+  automatically generated by Coloration for convenience.
+
+### CSS Cascade Layers
+
+Coloration defines `@layer coloration.reset, coloration.tokens, coloration.base`.
+Unlayered subtheme rules or `@layer subtheme.*` declarations placed after
+Coloration's base layer override defaults cleanly without `!important`.
+
+
+## 6. Embedding the Appearance Switcher
+
+### Option A: Render Coloration's Single Directory Component
+
+Coloration exposes `coloration_switcher` in `preprocess_page`, rendered via the
+`coloration:appearance-switcher` SDC (so subtheme `replaces:` overrides work
+automatically):
+
+```twig
+{% if coloration_switcher %}
+  {{ coloration_switcher }}
+{% endif %}
+```
+
+Or invoke the SDC explicitly with custom props:
+
+```twig
+{{ include('coloration:appearance-switcher', {
+  palettes: zevarix_palettes,
+  default_palette: zevarix_default_palette,
+  default_mode: zevarix_default_mode,
+  allow_mode_switch: zevarix_allow_mode_switch,
+  allow_palette_switch: zevarix_allow_palette_switch,
+}, with_context = false) }}
+```
+
+### Option B: Custom Markup Using `data-*` Hooks
+
+Coloration's `js/appearance.js` behavior automatically binds to any custom
+subtheme controls carrying these attributes:
+
+- Mode buttons: `data-zevarix-mode="light|dark|system"` (syncs `aria-pressed`)
+- Single cycle toggle button: `data-zevarix-mode-toggle` with optional child
+  `data-zevarix-mode-label`
+- Native palette `<select>`: `data-zevarix-palette-select`
+- Custom palette buttons: `data-zevarix-palette-option="<palette-id>"`
+
+
+## 7. CI and Quality Parity
+
+Copy Coloration's `.gitlab-ci.yml`, `phpcs.xml.dist`, `.stylelintrc.json`,
+`eslint.config.mjs`, and `.cspell.json` into your subtheme repository, add
+`"drupal/coloration": "^1.0"` to `composer.json`, and run:
+
+- `composer validate --strict`
+- `phpcs --standard=phpcs.xml.dist`
+- `npm run check` (ESLint JS + YAML, Stylelint, CSpell)
+- PHPUnit Functional test verifying your subtheme installs cleanly and passes
+  Drupal's `ConfigSchemaChecker`.

@@ -1,0 +1,14 @@
+langcode: en
+zevarix:
+  default_mode: system
+  allow_visitor_mode_switch: true
+  default_palette: slate
+  allow_visitor_palette_switch: true
+  enabled_palettes:
+    - slate
+    - brushed-aluminum
+    - sonoran-dusk
+    - alpine-lake
+    - redwood
+    - aged-copper
+  custom_palettes: {}

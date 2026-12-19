@@ -1,0 +1,34 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "ignorePaths": [
+    "node_modules/**",
+    "vendor/**",
+    "composer.lock",
+    "package-lock.json",
+    "palettes/*.json",
+    "playwright-report/**",
+    "test-results/**"
+  ],
+  "words": [
+    "actionlint",
+    "atag",
+    "autowiring",
+    "coloration",
+    "colorations",
+    "drupalcode",
+    "dtcg",
+    "fouc",
+    "gitleaks",
+    "oklch",
+    "sonoran",
+    "srgb",
+    "subtheme",
+    "subthemes",
+    "tabledrag",
+    "travertine",
+    "verdigris",
+    "wcag",
+    "zevarix"
+  ]
+}

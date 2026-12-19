@@ -1,0 +1,27 @@
+{
+  "name": "@zevarix/drupal-coloration",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint:js": "eslint js tests/accessibility",
+    "lint:yaml": "eslint \"**/*.yml\"",
+    "lint:css": "stylelint \"css/**/*.css\" \"components/**/*.css\"",
+    "lint:spell": "cspell --no-progress \"**/*\"",
+    "test:a11y": "playwright test",
+    "check": "npm run lint:js && npm run lint:yaml && npm run lint:css && npm run lint:spell"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.12.1",
+    "@eslint/js": "^9.25.0",
+    "@playwright/test": "^1.52.0",
+    "cspell": "^8.19.0",
+    "eslint": "^9.25.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-yml": "^1.19.1",
+    "globals": "^16.0.0",
+    "prettier": "^3.6.2",
+    "stylelint": "^16.19.0",
+    "stylelint-config-standard": "^38.0.0",
+    "stylelint-order": "^7.0.0"
+  }
+}

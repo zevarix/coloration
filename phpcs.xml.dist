@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<ruleset name="Coloration Drupal Theme">
+  <description>Drupal and DrupalPractice coding standards for Coloration.</description>
+
+  <file>.</file>
+  <exclude-pattern>vendor/*</exclude-pattern>
+  <exclude-pattern>node_modules/*</exclude-pattern>
+
+  <arg name="extensions" value="php,inc,theme"/>
+  <arg name="colors"/>
+  <arg value="sp"/>
+
+  <rule ref="Drupal"/>
+  <rule ref="DrupalPractice"/>
+</ruleset>

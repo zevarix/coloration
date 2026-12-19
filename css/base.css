@@ -1,0 +1,180 @@
+@layer coloration.reset, coloration.tokens, coloration.base;
+
+@layer coloration.reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  img,
+  picture,
+  svg,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer coloration.tokens {
+  :root {
+    color-scheme: light;
+    --ground: #e9eef1;
+    --card: #f8fafb;
+    --panel: #d9e1e7;
+    --ink: #1e3040;
+    --ink-2: #3b4f5f;
+    --ink-3: #506170;
+    --line: #b1c0cb;
+    --line-2: #728898;
+    --sidebar: #263b4c;
+    --sidebar-2: #365267;
+    --sidebar-text: #d7e7f0;
+    --side-ink: #e4eef4;
+    --side-strong: #f6fbff;
+    --side-dim: #bdd0dd;
+    --side-line: #688397;
+    --track: #c0cfd9;
+    --switch-off-bg: #70899a;
+    --on-ink: #f5fbff;
+    --ink-hover: #354d60;
+    --detail: #657f94;
+    --red: #a92a25;
+    --red-dark: #87211d;
+    --red-soft: #fcebe8;
+    --amber: #7d5600;
+    --amber-bg: #fff3d6;
+    --amber-line: #b08028;
+    --green: #24633c;
+    --green-dark: #1a4f2c;
+    --green-bg: #e7f3e9;
+    --info: #225c9e;
+    --info-bg: #e8f0fc;
+    --info-line: #4e7faf;
+    --pop-1: #526d80;
+    --pop-2: #2b3d4b;
+    --pop-3: #b9c8d3;
+    --pop-4: #756a82;
+    --accent: var(--ink);
+    --accent-hover: var(--ink-hover);
+    --accent-soft: color-mix(in srgb, var(--ink) 9%, var(--card));
+  }
+}
+
+@layer coloration.base {
+  body {
+    background-color: var(--ground);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+
+  a {
+    color: var(--ink);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.16em;
+  }
+
+  a:hover {
+    color: var(--ink-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    white-space: nowrap;
+  }
+
+  .visually-hidden.focusable:focus,
+  .visually-hidden.focusable:active,
+  .skip-link:focus,
+  .skip-link:active {
+    position: fixed;
+    z-index: 1000;
+    top: 0.75rem;
+    left: 0.75rem;
+    overflow: visible;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    padding: 0.625rem 1rem;
+    border: 2px solid var(--on-ink);
+    border-radius: 0.25rem;
+    background-color: var(--ink);
+    color: var(--on-ink);
+    white-space: normal;
+    text-decoration: none;
+  }
+
+  .messages {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    background-color: var(--card);
+    color: var(--ink);
+  }
+
+  .messages--status {
+    border-color: var(--green);
+    background-color: var(--green-bg);
+    color: var(--green-dark);
+  }
+
+  .messages--warning {
+    border-color: var(--amber-line);
+    background-color: var(--amber-bg);
+    color: var(--amber);
+  }
+
+  .messages--error {
+    border-color: var(--red);
+    background-color: var(--red-soft);
+    color: var(--red-dark);
+  }
+
+  .messages--info {
+    border-color: var(--info-line);
+    background-color: var(--info-bg);
+    color: var(--info);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}

@@ -1,0 +1,17 @@
+base:
+  css:
+    base:
+      css/base.css: {}
+
+appearance:
+  js:
+    js/appearance.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - core/once
+
+appearance_admin:
+  css:
+    theme:
+      css/admin.css: {}

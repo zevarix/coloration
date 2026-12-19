@@ -1,0 +1,80 @@
+{#
+/**
+ * @file
+ * Default unopinionated accessible page template for Coloration.
+ *
+ * Regions:
+ * - page.header: Items for the header region.
+ * - page.primary_menu: Items for the primary navigation region.
+ * - page.breadcrumb: Items for the breadcrumb region.
+ * - page.highlighted: Items for the highlighted content region.
+ * - page.help: Dynamic help text, mostly for admin pages.
+ * - page.content: The main content of the current page.
+ * - page.sidebar_first: Items for the first sidebar.
+ * - page.sidebar_second: Items for the second sidebar.
+ * - page.footer: Items for the footer region.
+ *
+ * Coloration variables:
+ * - coloration_switcher: Render array for coloration:appearance-switcher SDC.
+ */
+#}
+<div class="coloration-page">
+  {% if page.header or coloration_switcher %}
+    <header role="banner" class="coloration-header">
+      {{ page.header }}
+      {% if coloration_switcher %}
+        {{ coloration_switcher }}
+      {% endif %}
+    </header>
+  {% endif %}
+
+  {% if page.primary_menu %}
+    <nav aria-label="{{ 'Primary navigation'|t }}" class="coloration-primary-menu">
+      {{ page.primary_menu }}
+    </nav>
+  {% endif %}
+
+  {% if page.breadcrumb %}
+    <div class="coloration-breadcrumb">
+      {{ page.breadcrumb }}
+    </div>
+  {% endif %}
+
+  {% if page.highlighted %}
+    <div class="coloration-highlighted">
+      {{ page.highlighted }}
+    </div>
+  {% endif %}
+
+  {% if page.help %}
+    <div class="coloration-help">
+      {{ page.help }}
+    </div>
+  {% endif %}
+
+  <div class="coloration-layout">
+    <main id="main-content" tabindex="-1" class="coloration-main">
+      <div class="coloration-content">
+        {{ page.content }}
+      </div>
+    </main>
+
+    {% if page.sidebar_first %}
+      <aside class="coloration-sidebar-first" aria-label="{{ 'Primary sidebar'|t }}">
+        {{ page.sidebar_first }}
+      </aside>
+    {% endif %}
+
+    {% if page.sidebar_second %}
+      <aside class="coloration-sidebar-second" aria-label="{{ 'Secondary sidebar'|t }}">
+        {{ page.sidebar_second }}
+      </aside>
+    {% endif %}
+  </div>
+
+  {% if page.footer %}
+    <footer role="contentinfo" class="coloration-footer">
+      {{ page.footer }}
+    </footer>
+  {% endif %}
+</div>

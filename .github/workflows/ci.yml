@@ -1,0 +1,180 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - '1.0.x'
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-quality:
+    name: Static quality (PHPCS, PHPStan, Twig, ESLint, Stylelint, CSpell, Security)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check whitespace and conflict markers
+        run: git diff --check
+
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Lint GitHub workflows (pinned actionlint container)
+        run: >-
+          docker run --rm -v "${{ github.workspace }}:/repo:ro" -w /repo
+          rhysd/actionlint:1.7.12
+
+      - name: Setup PHP 8.5
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+
+      - name: Validate composer.json and check advisories
+        run: |
+          composer validate --strict
+          composer install --no-interaction --prefer-dist
+          composer audit
+
+      - name: Run PHP syntax, PHPCS, PHPStan, Twig CS Fixer, and Unit tests
+        run: composer check
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install npm dev dependencies
+        run: npm install --ignore-scripts
+
+      - name: Run ESLint (JS + YAML), Stylelint, CSpell, and local parity script
+        run: |
+          npm run check
+          ./scripts/validate-local.sh --syntax-only
+
+  phpunit-matrix:
+    name: PHPUnit Unit + Functional (PHP ${{ matrix.php }} / Drupal ${{ matrix.drupal }})
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '8.3'
+            drupal: '^11.4'
+            experimental: false
+          - php: '8.5'
+            drupal: '^11.5'
+            experimental: false
+          - php: '8.5'
+            drupal: '^12.0@dev'
+            experimental: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, gd, mbstring
+          coverage: none
+
+      - name: Build temporary Drupal site and symlink theme
+        run: |
+          mkdir -p /tmp/drupal-ci/web/themes/custom
+          cd /tmp/drupal-ci
+          composer init --no-interaction --stability=dev
+          composer config minimum-stability dev
+          composer config prefer-stable true
+          composer config allow-plugins.composer/installers true
+          composer config allow-plugins.drupal/core-composer-scaffold true
+          composer config extra.drupal-scaffold.locations.web-root web/
+          composer require --no-interaction --prefer-dist \
+            "drupal/core-recommended:${{ matrix.drupal }}" \
+            "drupal/core-composer-scaffold:${{ matrix.drupal }}" \
+            "drupal/core-dev:${{ matrix.drupal }}"
+          ln -s "${{ github.workspace }}" /tmp/drupal-ci/web/themes/custom/coloration
+
+      - name: Run PHPUnit Unit and Functional suites
+        working-directory: /tmp/drupal-ci
+        env:
+          SIMPLETEST_DB: 'sqlite://localhost//tmp/drupal-ci/test.sqlite'
+          SIMPLETEST_BASE_URL: 'http://127.0.0.1:8888'
+          BROWSERTEST_OUTPUT_DIRECTORY: '/tmp/drupal-ci/web/sites/simpletest/browser_output'
+        run: |
+          mkdir -p "$BROWSERTEST_OUTPUT_DIRECTORY"
+          php -S 127.0.0.1:8888 -t /tmp/drupal-ci/web /tmp/drupal-ci/web/.ht.router.php >/tmp/drupal-ci/server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for _ in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8888/core/install.php >/dev/null && break
+            sleep 1
+          done
+          vendor/bin/phpunit -c web/core/phpunit.xml.dist \
+            web/themes/custom/coloration/tests/src/Unit \
+            web/themes/custom/coloration/tests/src/Functional
+
+  accessibility-playwright:
+    name: Accessibility (Playwright + axe-core WCAG 2.2 AA)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.5 and Node.js 22
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_sqlite, gd, mbstring
+          coverage: none
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install disposable SQLite Drupal 11.5 site with Coloration
+        run: |
+          mkdir -p /tmp/drupal-a11y/web/themes/custom
+          cd /tmp/drupal-a11y
+          composer init --no-interaction --stability=stable
+          composer config allow-plugins.composer/installers true
+          composer config allow-plugins.drupal/core-composer-scaffold true
+          composer config extra.drupal-scaffold.locations.web-root web/
+          composer require --no-interaction --prefer-dist \
+            "drupal/core-recommended:^11.5" \
+            "drupal/core-composer-scaffold:^11.5" \
+            "drush/drush:^13"
+          ln -s "${{ github.workspace }}" /tmp/drupal-a11y/web/themes/custom/coloration
+          vendor/bin/drush site:install minimal \
+            --db-url=sqlite://sites/default/files/.ht.sqlite \
+            --site-name="Coloration A11y" \
+            --yes
+          vendor/bin/drush theme:enable coloration --yes
+          vendor/bin/drush config:set system.theme default coloration --yes
+          vendor/bin/drush cache:rebuild
+
+      - name: Install Playwright Chromium and run WCAG 2.2 AA smoke tests
+        env:
+          COLORATION_BASE_URL: 'http://127.0.0.1:8888'
+        run: |
+          npm install --ignore-scripts
+          npx playwright install chromium
+          php -S 127.0.0.1:8888 -t /tmp/drupal-a11y/web /tmp/drupal-a11y/web/.ht.router.php >/tmp/drupal-a11y/server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for _ in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8888/ >/dev/null && break
+            sleep 1
+          done
+          npm run test:a11y

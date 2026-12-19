@@ -1,0 +1,19 @@
+name: Coloration
+type: theme
+description: 'Open, offline-first Drupal palette base theme powered by the Zevarix Themes 20-token specification.'
+core_version_requirement: ^11.4 || ^12
+base theme: false
+
+libraries:
+  - coloration/base
+
+regions:
+  header: 'Header'
+  primary_menu: 'Primary menu'
+  breadcrumb: 'Breadcrumb'
+  highlighted: 'Highlighted'
+  help: 'Help'
+  content: 'Content'
+  sidebar_first: 'Primary sidebar'
+  sidebar_second: 'Secondary sidebar'
+  footer: 'Footer'

@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Default theme implementation for the basic HTML document structure.
+ *
+ * Available variables:
+ * - logged_in: A flag indicating if user is logged in.
+ * - root_path: The root path of the current page.
+ * - node_type: The content type for the current node, if the page is a node.
+ * - head_title: List of text elements that make up the head_title variable.
+ * - html_attributes: Attributes for the <html> element, including Coloration's
+ *   data-coloration and data-theme attributes.
+ * - page_top: Initial rendered markup.
+ * - page: The rendered page markup.
+ * - page_bottom: Closing rendered markup.
+ * - placeholder_token: The token for generating head, css, js placeholders.
+ */
+#}
+<!DOCTYPE html>
+<html{{ html_attributes }}>
+  <head>
+    <head-placeholder token="{{ placeholder_token }}">
+    <title>{{ head_title|safe_join(' | ') }}</title>
+    <css-placeholder token="{{ placeholder_token }}">
+    <js-placeholder token="{{ placeholder_token }}">
+  </head>
+  <body{{ attributes }}>
+    <a href="#main-content" class="visually-hidden focusable skip-link">
+      {{ 'Skip to main content'|t }}
+    </a>
+    {{ page_top }}
+    {{ page }}
+    {{ page_bottom }}
+    <js-bottom-placeholder token="{{ placeholder_token }}">
+  </body>
+</html>

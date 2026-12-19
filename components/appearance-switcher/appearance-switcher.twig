@@ -1,0 +1,69 @@
+{#
+/**
+ * @file
+ * Accessible appearance switcher component (mode + Zevarix Themes palette).
+ *
+ * Available props:
+ * - palettes: Ordered array of enabled palette definitions (id, label).
+ * - default_palette: Active default palette ID.
+ * - default_mode: 'system', 'light', or 'dark'.
+ * - allow_mode_switch: Boolean controlling mode button group visibility.
+ * - allow_palette_switch: Boolean controlling palette selector visibility.
+ * - label: Accessible group label.
+ */
+#}
+{% if allow_mode_switch or (allow_palette_switch and palettes|length > 1) %}
+  <div class="coloration-switcher" role="region" aria-label="{{ label|default('Appearance settings'|t) }}">
+    {% if allow_mode_switch %}
+      <div class="coloration-switcher__modes" role="group" aria-label="{{ 'Color mode'|t }}" data-zevarix-mode-group>
+        <button
+          type="button"
+          class="coloration-switcher__mode-btn"
+          data-zevarix-mode="light"
+          aria-pressed="{{ default_mode == 'light' ? 'true' : 'false' }}"
+        >
+          {{ 'Light'|t }}
+        </button>
+        <button
+          type="button"
+          class="coloration-switcher__mode-btn"
+          data-zevarix-mode="dark"
+          aria-pressed="{{ default_mode == 'dark' ? 'true' : 'false' }}"
+        >
+          {{ 'Dark'|t }}
+        </button>
+        <button
+          type="button"
+          class="coloration-switcher__mode-btn"
+          data-zevarix-mode="system"
+          aria-pressed="{{ default_mode == 'system' ? 'true' : 'false' }}"
+        >
+          {{ 'System'|t }}
+        </button>
+      </div>
+    {% endif %}
+
+    {% if allow_palette_switch and palettes|length > 1 %}
+      {% set select_id = 'coloration-palette-select'|clean_unique_id %}
+      <div class="coloration-switcher__palette">
+        <label class="coloration-switcher__label" for="{{ select_id }}">
+          {{ 'Palette'|t }}
+        </label>
+        <select
+          id="{{ select_id }}"
+          class="coloration-switcher__select"
+          data-zevarix-palette-select
+        >
+          {% for palette in palettes %}
+            <option
+              value="{{ palette.id }}"
+              {% if palette.id == default_palette %}selected{% endif %}
+            >
+              {{ palette.label }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

@@ -1,0 +1,447 @@
+{
+  "version": "1.0.0",
+  "name": "coloration-starter-colorations",
+  "description": "Six original Nature and Materials palettes from Zevarix Themes v2.0.0, each with light and dark interface tokens and four decorative pop swatches.",
+  "defaultColoration": "slate",
+  "defaultTheme": "light",
+  "semantic": {
+    "light": {
+      "red": "#a92a25",
+      "red-dark": "#87211d",
+      "red-soft": "#fcebe8",
+      "amber": "#7d5600",
+      "amber-bg": "#fff3d6",
+      "amber-line": "#b08028",
+      "green": "#24633c",
+      "green-dark": "#1a4f2c",
+      "green-bg": "#e7f3e9",
+      "info": "#225c9e",
+      "info-bg": "#e8f0fc",
+      "info-line": "#4e7faf"
+    },
+    "dark": {
+      "red": "#ffa59d",
+      "red-dark": "#e97870",
+      "red-soft": "#3b2025",
+      "amber": "#edc56d",
+      "amber-bg": "#352b15",
+      "amber-line": "#9e7d38",
+      "green": "#8dd4a4",
+      "green-dark": "#67b780",
+      "green-bg": "#182f24",
+      "info": "#a7c8ff",
+      "info-bg": "#1b2b45",
+      "info-line": "#587fb7"
+    }
+  },
+  "colorations": [
+    {
+      "id": "slate",
+      "label": "Slate",
+      "inspiration": "Layered blue-gray slate with silver mineral bloom and a trace of muted violet.",
+      "source": "Cool cleft stone, blue shadows, and a faint mineral violet. Crisp surfaces give the deeper navigation a calm, architectural weight.",
+      "light": {
+        "ground": "#e9eef1",
+        "card": "#f8fafb",
+        "panel": "#d9e1e7",
+        "ink": "#1e3040",
+        "ink-2": "#3b4f5f",
+        "ink-3": "#506170",
+        "line": "#b1c0cb",
+        "line-2": "#728898",
+        "sidebar": "#263b4c",
+        "sidebar-2": "#365267",
+        "sidebar-text": "#d7e7f0",
+        "side-ink": "#e4eef4",
+        "side-strong": "#f6fbff",
+        "side-dim": "#bdd0dd",
+        "side-line": "#688397",
+        "track": "#c0cfd9",
+        "on-ink": "#f5fbff",
+        "ink-hover": "#354d60",
+        "switch-off-bg": "#70899a",
+        "detail": "#657f94"
+      },
+      "dark": {
+        "ground": "#101a22",
+        "card": "#182630",
+        "panel": "#233440",
+        "ink": "#e7f0f6",
+        "ink-2": "#c5d6e2",
+        "ink-3": "#a6bdcf",
+        "line": "#3a5265",
+        "line-2": "#67869f",
+        "sidebar": "#0c141c",
+        "sidebar-2": "#1a2d3b",
+        "sidebar-text": "#c4dae9",
+        "side-ink": "#e0edf7",
+        "side-strong": "#f6fbff",
+        "side-dim": "#a8c3d8",
+        "side-line": "#395b74",
+        "track": "#2d4558",
+        "on-ink": "#112330",
+        "ink-hover": "#c1d7e8",
+        "switch-off-bg": "#708da5",
+        "detail": "#7e9fb7"
+      },
+      "pop": [
+        {
+          "label": "Cleft blue",
+          "hex": "#526d80"
+        },
+        {
+          "label": "Iron shadow",
+          "hex": "#2b3d4b"
+        },
+        {
+          "label": "Silver bloom",
+          "hex": "#b9c8d3"
+        },
+        {
+          "label": "Mineral violet",
+          "hex": "#756a82"
+        }
+      ]
+    },
+    {
+      "id": "brushed-aluminum",
+      "label": "Brushed Aluminum",
+      "inspiration": "Satin aluminum, graphite fittings, and the blue cast of a cool reflection.",
+      "source": "Satin silver, graphite edges, and a cool blue reflection. A bright, precise workspace becomes a clean steel-blue study in dark mode.",
+      "light": {
+        "ground": "#edf1f4",
+        "card": "#fcfdfe",
+        "panel": "#e0e6ec",
+        "ink": "#22303b",
+        "ink-2": "#3e505d",
+        "ink-3": "#4f626f",
+        "line": "#b8c3cc",
+        "line-2": "#778a98",
+        "sidebar": "#dce5ec",
+        "sidebar-2": "#c7d4df",
+        "sidebar-text": "#203a4d",
+        "side-ink": "#1c3345",
+        "side-strong": "#122b40",
+        "side-dim": "#43586b",
+        "side-line": "#8da1b2",
+        "track": "#cbd5dd",
+        "on-ink": "#f7fbff",
+        "ink-hover": "#3b5366",
+        "switch-off-bg": "#758c9d",
+        "detail": "#7695ac"
+      },
+      "dark": {
+        "ground": "#121a21",
+        "card": "#1b2731",
+        "panel": "#26343f",
+        "ink": "#edf3f8",
+        "ink-2": "#cedce7",
+        "ink-3": "#aebfce",
+        "line": "#415464",
+        "line-2": "#718b9f",
+        "sidebar": "#0e1d2a",
+        "sidebar-2": "#1d364a",
+        "sidebar-text": "#c6dfee",
+        "side-ink": "#e0f0fb",
+        "side-strong": "#f5fbff",
+        "side-dim": "#abc7db",
+        "side-line": "#496a83",
+        "track": "#314656",
+        "on-ink": "#142532",
+        "ink-hover": "#cbdfea",
+        "switch-off-bg": "#7e9aad",
+        "detail": "#87abc5"
+      },
+      "pop": [
+        {
+          "label": "Satin metal",
+          "hex": "#b5c3cd"
+        },
+        {
+          "label": "Burnished edge",
+          "hex": "#e6eef3"
+        },
+        {
+          "label": "Cold reflection",
+          "hex": "#78a3bd"
+        },
+        {
+          "label": "Graphite fastener",
+          "hex": "#35495b"
+        }
+      ]
+    },
+    {
+      "id": "sonoran-dusk",
+      "label": "Sonoran Dusk",
+      "inspiration": "Terracotta, sage, and a violet desert evening",
+      "source": "Pale sandstone and warm terracotta meet dusty sage beneath a violet evening sky. Plum shadows deepen into a soft canyon night.",
+      "light": {
+        "ground": "#f4e9dc",
+        "card": "#fffaf2",
+        "panel": "#ead7c1",
+        "ink": "#3e2838",
+        "ink-2": "#654052",
+        "ink-3": "#76505d",
+        "line": "#d3b7aa",
+        "line-2": "#8c6b70",
+        "sidebar": "#4c2d42",
+        "sidebar-2": "#684352",
+        "sidebar-text": "#eeded0",
+        "side-ink": "#fff4e5",
+        "side-strong": "#fff9ef",
+        "side-dim": "#d9bfbc",
+        "side-line": "#b395a3",
+        "track": "#dec3aa",
+        "on-ink": "#fff9ef",
+        "ink-hover": "#613e4f",
+        "switch-off-bg": "#9d7a78",
+        "detail": "#b96242"
+      },
+      "dark": {
+        "ground": "#201923",
+        "card": "#2c212c",
+        "panel": "#3a2b37",
+        "ink": "#f4e4d2",
+        "ink-2": "#d4bcae",
+        "ink-3": "#bd9f9f",
+        "line": "#594452",
+        "line-2": "#967a85",
+        "sidebar": "#1a1521",
+        "sidebar-2": "#332637",
+        "sidebar-text": "#d4bbc8",
+        "side-ink": "#f7e8db",
+        "side-strong": "#fff7eb",
+        "side-dim": "#b99ba9",
+        "side-line": "#94758f",
+        "track": "#4d3a47",
+        "on-ink": "#2c1b24",
+        "ink-hover": "#dfc5b4",
+        "switch-off-bg": "#896875",
+        "detail": "#dd9c72"
+      },
+      "pop": [
+        {
+          "label": "Terracotta",
+          "hex": "#c66b48"
+        },
+        {
+          "label": "Desert sage",
+          "hex": "#7b8862"
+        },
+        {
+          "label": "Mesa gold",
+          "hex": "#cfa36c"
+        },
+        {
+          "label": "Twilight violet",
+          "hex": "#8c77a8"
+        }
+      ]
+    },
+    {
+      "id": "alpine-lake",
+      "label": "Alpine Lake",
+      "inspiration": "Glacier blue, granite, and high mountain air",
+      "source": "Clear glacier blue cuts across cool granite and pale mountain air. Slate shadows and a little lichen gold keep the water feeling crisp.",
+      "light": {
+        "ground": "#e6eef3",
+        "card": "#f6fafc",
+        "panel": "#d5e2eb",
+        "ink": "#193b53",
+        "ink-2": "#315269",
+        "ink-3": "#456276",
+        "line": "#b6c9d6",
+        "line-2": "#667f93",
+        "sidebar": "#1a3d59",
+        "sidebar-2": "#2d536d",
+        "sidebar-text": "#d5e7f0",
+        "side-ink": "#e9f5fb",
+        "side-strong": "#f9fdff",
+        "side-dim": "#b8d0df",
+        "side-line": "#89a2b7",
+        "track": "#bbd0de",
+        "on-ink": "#f7fcff",
+        "ink-hover": "#315a76",
+        "switch-off-bg": "#7292a8",
+        "detail": "#3e8db7"
+      },
+      "dark": {
+        "ground": "#15222f",
+        "card": "#1e3141",
+        "panel": "#2a4052",
+        "ink": "#e1eff6",
+        "ink-2": "#b9d1e0",
+        "ink-3": "#a0bfce",
+        "line": "#425e71",
+        "line-2": "#789db2",
+        "sidebar": "#101c2c",
+        "sidebar-2": "#22374c",
+        "sidebar-text": "#c7ddea",
+        "side-ink": "#e7f5fc",
+        "side-strong": "#f8fdff",
+        "side-dim": "#aec7d8",
+        "side-line": "#6d86a1",
+        "track": "#354f63",
+        "on-ink": "#182d3e",
+        "ink-hover": "#bed9e9",
+        "switch-off-bg": "#779caf",
+        "detail": "#73b3d0"
+      },
+      "pop": [
+        {
+          "label": "Glacier blue",
+          "hex": "#75b9d4"
+        },
+        {
+          "label": "Deep lake",
+          "hex": "#347ca6"
+        },
+        {
+          "label": "Granite",
+          "hex": "#7d8791"
+        },
+        {
+          "label": "Lichen gold",
+          "hex": "#b8a566"
+        }
+      ]
+    },
+    {
+      "id": "redwood",
+      "label": "Redwood",
+      "inspiration": "Evergreen canopy, cedar bark, and morning mist",
+      "source": "Deep evergreen anchors fern and mist, with cedar warmth threading through the canopy. After dusk, the forest keeps its green undertone.",
+      "light": {
+        "ground": "#e8ede2",
+        "card": "#f7faf2",
+        "panel": "#dbe5d5",
+        "ink": "#1b3b2d",
+        "ink-2": "#34553f",
+        "ink-3": "#4d6550",
+        "line": "#bacbb7",
+        "line-2": "#6b866e",
+        "sidebar": "#193a2e",
+        "sidebar-2": "#28503c",
+        "sidebar-text": "#d2e1c9",
+        "side-ink": "#eaf3df",
+        "side-strong": "#f5faeb",
+        "side-dim": "#b5c7ad",
+        "side-line": "#87a38c",
+        "track": "#bdcdb0",
+        "on-ink": "#f5faeb",
+        "ink-hover": "#355840",
+        "switch-off-bg": "#789177",
+        "detail": "#876949"
+      },
+      "dark": {
+        "ground": "#12231c",
+        "card": "#1b3126",
+        "panel": "#253f30",
+        "ink": "#e9f1dc",
+        "ink-2": "#bfd2b3",
+        "ink-3": "#a6bf9b",
+        "line": "#3e5a46",
+        "line-2": "#789d7b",
+        "sidebar": "#0e1915",
+        "sidebar-2": "#20382b",
+        "sidebar-text": "#bfd2b3",
+        "side-ink": "#e3ecd4",
+        "side-strong": "#f2f7e8",
+        "side-dim": "#a9c19b",
+        "side-line": "#6a896f",
+        "track": "#34513b",
+        "on-ink": "#15271d",
+        "ink-hover": "#c8dbb8",
+        "switch-off-bg": "#77936b",
+        "detail": "#c39a68"
+      },
+      "pop": [
+        {
+          "label": "Evergreen",
+          "hex": "#326747"
+        },
+        {
+          "label": "Fern",
+          "hex": "#8ba269"
+        },
+        {
+          "label": "Red cedar",
+          "hex": "#a56d4e"
+        },
+        {
+          "label": "Forest mist",
+          "hex": "#e0e8d5"
+        }
+      ]
+    },
+    {
+      "id": "aged-copper",
+      "label": "Aged Copper",
+      "inspiration": "Warm copper, pale green patina, and deep verdigris shadows.",
+      "source": "Warm copper blush gives way to green patina. Verdigris navigation and pale mineral lettering balance the burnished metal accents.",
+      "light": {
+        "ground": "#f5e9e1",
+        "card": "#fff8f0",
+        "panel": "#ebd8c9",
+        "ink": "#2b473d",
+        "ink-2": "#365446",
+        "ink-3": "#4e5f50",
+        "line": "#ceb8a8",
+        "line-2": "#997d67",
+        "sidebar": "#1e5148",
+        "sidebar-2": "#265f53",
+        "sidebar-text": "#e8f6eb",
+        "side-ink": "#eefaf2",
+        "side-strong": "#f6fff8",
+        "side-dim": "#c4e8da",
+        "side-line": "#58897b",
+        "track": "#dfc8b8",
+        "on-ink": "#f5fff7",
+        "ink-hover": "#3d6252",
+        "switch-off-bg": "#9f7c62",
+        "detail": "#b2704a"
+      },
+      "dark": {
+        "ground": "#171f1b",
+        "card": "#213029",
+        "panel": "#2c3d33",
+        "ink": "#edf2df",
+        "ink-2": "#cedbc2",
+        "ink-3": "#afc2a6",
+        "line": "#415a4d",
+        "line-2": "#769381",
+        "sidebar": "#102e27",
+        "sidebar-2": "#1c4338",
+        "sidebar-text": "#c8e5d4",
+        "side-ink": "#e0f2e5",
+        "side-strong": "#f5fff5",
+        "side-dim": "#a8cbb7",
+        "side-line": "#497764",
+        "track": "#334e3e",
+        "on-ink": "#193326",
+        "ink-hover": "#cadfbd",
+        "switch-off-bg": "#7fa78c",
+        "detail": "#cd9673"
+      },
+      "pop": [
+        {
+          "label": "Bare copper",
+          "hex": "#bc744b"
+        },
+        {
+          "label": "Oxide green",
+          "hex": "#4e8c76"
+        },
+        {
+          "label": "Patina mint",
+          "hex": "#9cc7ad"
+        },
+        {
+          "label": "Deep oxidation",
+          "hex": "#254f43"
+        }
+      ]
+    }
+  ]
+}

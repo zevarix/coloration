@@ -1,0 +1,10 @@
+parameters:
+  level: 6
+  paths:
+    - src
+    - tests
+  fileExtensions:
+    - php
+    - theme
+    - inc
+  treatPhpDocTypesAsCertain: false

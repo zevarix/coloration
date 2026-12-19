@@ -1,0 +1,12 @@
+langcode: en
+zevarix:
+  default_mode: system
+  allow_visitor_mode_switch: true
+  default_palette: paper-studio
+  allow_visitor_palette_switch: true
+  enabled_palettes:
+    - paper-studio
+    - slate
+    - sonoran-dusk
+    - redwood
+  custom_palettes: {}

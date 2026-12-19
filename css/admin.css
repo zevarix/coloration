@@ -1,0 +1,37 @@
+.coloration-swatch-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.coloration-swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.coloration-swatch-chip {
+  display: inline-block;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1px solid rgb(0 0 0 / 25%);
+  border-radius: 0.1875rem;
+}
+
+.coloration-admin-meta {
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+
+.coloration-export-json {
+  overflow: auto;
+  max-width: 28rem;
+  max-height: 12rem;
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid rgb(0 0 0 / 15%);
+  border-radius: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}

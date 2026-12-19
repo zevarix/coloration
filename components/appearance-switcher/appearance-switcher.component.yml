@@ -1,0 +1,35 @@
+'$schema': 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json'
+name: 'Appearance switcher'
+status: stable
+description: 'Accessible light/dark/system mode and Zevarix Themes palette switcher.'
+props:
+  type: object
+  properties:
+    palettes:
+      type: array
+      title: 'Enabled palettes'
+      default: []
+    default_palette:
+      type: string
+      title: 'Default palette ID'
+      default: ''
+    default_mode:
+      type: string
+      title: 'Default mode preference'
+      enum:
+        - system
+        - light
+        - dark
+      default: system
+    allow_mode_switch:
+      type: boolean
+      title: 'Allow mode switching'
+      default: true
+    allow_palette_switch:
+      type: boolean
+      title: 'Allow palette switching'
+      default: true
+    label:
+      type: string
+      title: 'Accessible region label'
+      default: 'Appearance settings'

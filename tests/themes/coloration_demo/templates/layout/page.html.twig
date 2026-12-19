@@ -1,0 +1,73 @@
+{#
+/**
+ * @file
+ * Minimal docs/blog layout for Coloration Demo proving zero Circuitfolio ties.
+ *
+ * Renders the coloration:appearance-switcher SDC inside a clean two-column
+ * sidebar/content shell driven purely by Coloration CSS custom properties.
+ */
+#}
+<div class="demo-shell">
+  <aside class="demo-sidebar" aria-label="{{ 'Site navigation'|t }}">
+    <div class="demo-brand-rule" aria-hidden="true"></div>
+    {% if page.header %}
+      <div class="demo-brand">
+        {{ page.header }}
+      </div>
+    {% endif %}
+
+    {% if page.primary_menu %}
+      <nav aria-label="{{ 'Primary navigation'|t }}" class="demo-nav">
+        {{ page.primary_menu }}
+      </nav>
+    {% endif %}
+
+    {% if page.sidebar_first %}
+      <div class="demo-sidebar-blocks">
+        {{ page.sidebar_first }}
+      </div>
+    {% endif %}
+  </aside>
+
+  <div class="demo-workspace">
+    <div class="demo-topbar">
+      {% if page.breadcrumb %}
+        <div class="demo-breadcrumb">
+          {{ page.breadcrumb }}
+        </div>
+      {% endif %}
+
+      {% if coloration_switcher %}
+        {{ coloration_switcher }}
+      {% endif %}
+    </div>
+
+    {% if page.highlighted %}
+      <div class="demo-highlighted">
+        {{ page.highlighted }}
+      </div>
+    {% endif %}
+
+    {% if page.help %}
+      <div class="demo-help">
+        {{ page.help }}
+      </div>
+    {% endif %}
+
+    <main id="main-content" tabindex="-1" class="demo-article">
+      {{ page.content }}
+    </main>
+
+    {% if page.sidebar_second %}
+      <aside class="demo-secondary" aria-label="{{ 'Secondary sidebar'|t }}">
+        {{ page.sidebar_second }}
+      </aside>
+    {% endif %}
+
+    {% if page.footer %}
+      <footer role="contentinfo" class="demo-footer">
+        {{ page.footer }}
+      </footer>
+    {% endif %}
+  </div>
+</div>

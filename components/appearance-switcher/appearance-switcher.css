@@ -1,0 +1,76 @@
+@layer coloration.base {
+  .coloration-switcher {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.375rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.375rem;
+    background-color: var(--card);
+    color: var(--ink);
+  }
+
+  .coloration-switcher__modes {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.125rem;
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    background-color: var(--panel);
+  }
+
+  .coloration-switcher__mode-btn {
+    min-height: 2rem;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid transparent;
+    border-radius: 0.1875rem;
+    background-color: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+
+  .coloration-switcher__mode-btn:hover {
+    border-color: var(--line-2);
+    background-color: var(--accent-soft);
+  }
+
+  .coloration-switcher__mode-btn[aria-pressed="true"] {
+    border-color: var(--ink);
+    background-color: var(--ink);
+    color: var(--on-ink);
+  }
+
+  .coloration-switcher__palette {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .coloration-switcher__label {
+    color: var(--ink-2);
+    font-size: 0.875rem;
+  }
+
+  .coloration-switcher__select {
+    min-height: 2rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--line-2);
+    border-radius: 0.25rem;
+    background-color: var(--card);
+    color: var(--ink);
+    font-size: 0.875rem;
+  }
+
+  @media (forced-colors: active) {
+    .coloration-switcher__mode-btn[aria-pressed="true"] {
+      border: 2px solid Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+      font-weight: 700;
+      forced-color-adjust: none;
+    }
+  }
+}

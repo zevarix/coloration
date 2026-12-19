@@ -1,0 +1,67 @@
+{
+  "name": "drupal/coloration",
+  "description": "Open, offline-first Drupal palette base theme powered by the Zevarix Themes 20-token specification.",
+  "type": "drupal-theme",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://www.drupal.org/project/coloration",
+  "authors": [
+    {
+      "name": "Peder Klockmann (zevarix)",
+      "homepage": "https://www.drupal.org/u/zevarix",
+      "role": "Maintainer"
+    }
+  ],
+  "support": {
+    "issues": "https://www.drupal.org/project/issues/coloration",
+    "source": "https://git.drupalcode.org/project/coloration"
+  },
+  "require": {
+    "php": ">=8.3",
+    "drupal/core": "^11.4 || ^12"
+  },
+  "require-dev": {
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.1",
+    "drupal/coder": "^9.0",
+    "mglaman/phpstan-drupal": "^2.0",
+    "phpstan/extension-installer": "^1.4",
+    "phpstan/phpstan": "^2.1",
+    "phpstan/phpstan-deprecation-rules": "^2.0",
+    "phpunit/phpunit": "^11.5",
+    "vincentlanglet/twig-cs-fixer": "^3.5"
+  },
+  "autoload": {
+    "psr-4": {
+      "Drupal\\coloration\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Drupal\\Tests\\coloration\\": "tests/src/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "phpstan/extension-installer": true
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "lint:php": "find src tests -name '*.php' -print0 | xargs -0 -n1 php -l",
+    "check:php": "phpcs --standard=phpcs.xml.dist",
+    "fix:php": "phpcbf --standard=phpcs.xml.dist",
+    "stan": "phpstan analyse --configuration=phpstan.neon",
+    "check:twig": "twig-cs-fixer lint templates components",
+    "test:unit": "phpunit --configuration=phpunit.xml.dist --testsuite=unit",
+    "check": [
+      "@composer validate --strict",
+      "@lint:php",
+      "@check:php",
+      "@stan",
+      "@check:twig",
+      "@test:unit"
+    ]
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}

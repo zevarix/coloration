@@ -1,0 +1,264 @@
+# Reusable schema types for Coloration and all subthemes.
+coloration.hex_color:
+  type: string
+  label: 'Hex color (#RGB or #RRGGBB)'
+  constraints:
+    Regex:
+      pattern: '/^#(?:[a-f0-9]{3}|[a-f0-9]{6})$/iD'
+      message: 'Color must be a #RGB or #RRGGBB hex value.'
+
+coloration.palette_id:
+  type: string
+  label: 'Palette ID (kebab-case)'
+  constraints:
+    Regex:
+      pattern: '/^[a-z0-9]+(?:-[a-z0-9]+)*$/D'
+      message: 'Palette ID must use lowercase letters, digits, and single hyphens.'
+    Length:
+      max: 128
+
+coloration.interface_tokens:
+  type: mapping
+  label: 'Interface tokens (20 required)'
+  mapping:
+    ground:
+      type: coloration.hex_color
+      label: 'Ground'
+    card:
+      type: coloration.hex_color
+      label: 'Card'
+    panel:
+      type: coloration.hex_color
+      label: 'Panel'
+    ink:
+      type: coloration.hex_color
+      label: 'Ink'
+    ink-2:
+      type: coloration.hex_color
+      label: 'Ink 2'
+    ink-3:
+      type: coloration.hex_color
+      label: 'Ink 3'
+    line:
+      type: coloration.hex_color
+      label: 'Line'
+    line-2:
+      type: coloration.hex_color
+      label: 'Line 2'
+    sidebar:
+      type: coloration.hex_color
+      label: 'Sidebar'
+    sidebar-2:
+      type: coloration.hex_color
+      label: 'Sidebar 2'
+    sidebar-text:
+      type: coloration.hex_color
+      label: 'Sidebar text'
+    side-ink:
+      type: coloration.hex_color
+      label: 'Sidebar ink'
+    side-strong:
+      type: coloration.hex_color
+      label: 'Sidebar strong'
+    side-dim:
+      type: coloration.hex_color
+      label: 'Sidebar dim'
+    side-line:
+      type: coloration.hex_color
+      label: 'Sidebar line'
+    track:
+      type: coloration.hex_color
+      label: 'Track'
+    switch-off-bg:
+      type: coloration.hex_color
+      label: 'Switch off background'
+    on-ink:
+      type: coloration.hex_color
+      label: 'On ink'
+    ink-hover:
+      type: coloration.hex_color
+      label: 'Ink hover'
+    detail:
+      type: coloration.hex_color
+      label: 'Detail'
+
+coloration.semantic_tokens:
+  type: mapping
+  label: 'Shared semantic tokens (12 required)'
+  mapping:
+    red:
+      type: coloration.hex_color
+      label: 'Error'
+    red-dark:
+      type: coloration.hex_color
+      label: 'Error dark'
+    red-soft:
+      type: coloration.hex_color
+      label: 'Error surface'
+    amber:
+      type: coloration.hex_color
+      label: 'Warning'
+    amber-bg:
+      type: coloration.hex_color
+      label: 'Warning surface'
+    amber-line:
+      type: coloration.hex_color
+      label: 'Warning border'
+    green:
+      type: coloration.hex_color
+      label: 'Success'
+    green-dark:
+      type: coloration.hex_color
+      label: 'Success dark'
+    green-bg:
+      type: coloration.hex_color
+      label: 'Success surface'
+    info:
+      type: coloration.hex_color
+      label: 'Info'
+    info-bg:
+      type: coloration.hex_color
+      label: 'Info surface'
+    info-line:
+      type: coloration.hex_color
+      label: 'Info border'
+
+coloration.pop_swatch:
+  type: mapping
+  label: 'Decorative pop swatch'
+  mapping:
+    label:
+      type: label
+      label: 'Swatch label'
+      constraints:
+        NotBlank: []
+        Length:
+          max: 200
+    hex:
+      type: coloration.hex_color
+      label: 'Swatch hex color'
+
+coloration.extra_tokens:
+  type: sequence
+  label: 'Optional extra color tokens'
+  orderby: key
+  sequence:
+    type: coloration.hex_color
+    label: 'Extra token hex color'
+
+coloration.palette_definition:
+  type: mapping
+  label: 'Imported Zevarix Themes palette'
+  mapping:
+    label:
+      type: label
+      label: 'Display label'
+      constraints:
+        NotBlank: []
+        Length:
+          max: 200
+    inspiration:
+      type: text
+      label: 'Inspiration note'
+      nullable: true
+    source:
+      type: text
+      label: 'Source and attribution note'
+      nullable: true
+    pack_name:
+      type: string
+      label: 'Originating pack name'
+      nullable: true
+    pack_version:
+      type: string
+      label: 'Originating pack version'
+      nullable: true
+    default_theme:
+      type: string
+      label: 'Palette default mode'
+      constraints:
+        Choice:
+          choices:
+            - light
+            - dark
+    light:
+      type: coloration.interface_tokens
+      label: 'Light mode interface tokens'
+    dark:
+      type: coloration.interface_tokens
+      label: 'Dark mode interface tokens'
+    extra_light:
+      type: coloration.extra_tokens
+      label: 'Optional light extra tokens'
+      nullable: true
+    extra_dark:
+      type: coloration.extra_tokens
+      label: 'Optional dark extra tokens'
+      nullable: true
+    semantic:
+      type: mapping
+      label: 'Pack semantic tokens'
+      mapping:
+        light:
+          type: coloration.semantic_tokens
+          label: 'Light semantic tokens'
+        dark:
+          type: coloration.semantic_tokens
+          label: 'Dark semantic tokens'
+        extra_light:
+          type: coloration.extra_tokens
+          label: 'Optional light semantic extra tokens'
+          nullable: true
+        extra_dark:
+          type: coloration.extra_tokens
+          label: 'Optional dark semantic extra tokens'
+          nullable: true
+    pop:
+      type: sequence
+      label: 'Decorative pop swatches'
+      orderby: key
+      constraints:
+        Count:
+          min: 1
+          max: 256
+      sequence:
+        type: coloration.pop_swatch
+
+# Base theme settings schema (inheritable by subthemes via `type: coloration.settings`).
+coloration.settings:
+  type: theme_settings
+  label: 'Coloration settings'
+  mapping:
+    zevarix:
+      type: mapping
+      label: 'Zevarix palette settings'
+      mapping:
+        default_mode:
+          type: string
+          label: 'Default color mode'
+          constraints:
+            Choice:
+              choices:
+                - system
+                - light
+                - dark
+        allow_visitor_mode_switch:
+          type: boolean
+          label: 'Allow visitors to switch light/dark mode'
+        default_palette:
+          type: coloration.palette_id
+          label: 'Default palette ID'
+        allow_visitor_palette_switch:
+          type: boolean
+          label: 'Allow visitors to switch palettes'
+        enabled_palettes:
+          type: sequence
+          label: 'Enabled palettes (in display order)'
+          sequence:
+            type: coloration.palette_id
+        custom_palettes:
+          type: sequence
+          label: 'Imported custom palettes (keyed by palette ID)'
+          orderby: key
+          sequence:
+            type: coloration.palette_definition

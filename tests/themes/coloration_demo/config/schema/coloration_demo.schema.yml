@@ -1,0 +1,3 @@
+coloration_demo.settings:
+  type: coloration.settings
+  label: 'Coloration Demo settings'

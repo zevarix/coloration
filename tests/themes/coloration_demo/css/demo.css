@@ -1,0 +1,91 @@
+.demo-shell {
+  display: grid;
+  grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr);
+  min-height: 100vh;
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+.demo-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border-inline-end: 1px solid var(--side-line);
+  background-color: var(--sidebar);
+  color: var(--sidebar-text);
+}
+
+.demo-sidebar a {
+  color: var(--side-strong);
+}
+
+.demo-sidebar a:hover {
+  background-color: var(--sidebar-2);
+}
+
+.demo-brand-rule {
+  height: 0.25rem;
+  border-radius: 999px;
+  background-color: var(--pop-1);
+}
+
+.demo-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 58rem;
+  padding: 2rem;
+}
+
+.demo-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.demo-article {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background-color: var(--card);
+}
+
+.demo-callout--ok {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--green);
+  border-radius: 0.375rem;
+  background-color: var(--green-bg);
+  color: var(--green-dark);
+}
+
+.demo-callout--alert {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--red);
+  border-radius: 0.375rem;
+  background-color: var(--red-soft);
+  color: var(--red-dark);
+}
+
+.demo-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+
+@media (width < 48rem) {
+  .demo-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-sidebar {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--side-line);
+  }
+}

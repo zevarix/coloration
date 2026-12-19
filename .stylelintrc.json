@@ -1,0 +1,9 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "plugins": ["stylelint-order"],
+  "rules": {
+    "custom-property-pattern": null,
+    "selector-class-pattern": null,
+    "order/properties-alphabetical-order": null
+  }
+}

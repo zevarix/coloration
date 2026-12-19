@@ -1,0 +1,19 @@
+name: 'Coloration Demo'
+type: theme
+description: 'Minimal reference documentation/blog subtheme proving Coloration works independently with zero PHP and zero Circuitfolio coupling.'
+core_version_requirement: ^11.4 || ^12
+base theme: coloration
+
+libraries:
+  - coloration_demo/demo
+
+regions:
+  header: 'Header'
+  primary_menu: 'Primary menu'
+  breadcrumb: 'Breadcrumb'
+  highlighted: 'Highlighted'
+  help: 'Help'
+  content: 'Content'
+  sidebar_first: 'Primary sidebar'
+  sidebar_second: 'Secondary sidebar'
+  footer: 'Footer'
