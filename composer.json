@@ -20,6 +20,7 @@
     "drupal/core": "^11.4 || ^12"
   },
   "require-dev": {
+    "behat/mink": "^1.11",
     "dealerdirect/phpcodesniffer-composer-installer": "^1.1",
     "drupal/coder": "^9.0",
     "mglaman/phpstan-drupal": "^2.0",
