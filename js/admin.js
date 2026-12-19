@@ -806,10 +806,35 @@
     }
   }
 
+  /**
+   * Returns the latest Coloration admin payload, merging any AJAX settings.
+   *
+   * @param {object} [settings]
+   *   Optional Drupal settings passed to Drupal.behaviors.attach().
+   *
+   * @return {object|null}
+   *   Active colorationAdmin configuration object, or null if unavailable.
+   */
+  function getAdminConfig(settings) {
+    const incoming = settings && settings.colorationAdmin;
+    if (incoming && incoming.palettes) {
+      drupalSettings.colorationAdmin = {
+        ...(drupalSettings.colorationAdmin || {}),
+        ...incoming,
+        palettes: {
+          ...((drupalSettings.colorationAdmin && drupalSettings.colorationAdmin.palettes) || {}),
+          ...incoming.palettes,
+        },
+      };
+    }
+    const current = drupalSettings.colorationAdmin;
+    return current && current.palettes ? current : null;
+  }
+
   Drupal.behaviors.colorationAdmin = {
-    attach(context) {
-      const config = drupalSettings.colorationAdmin;
-      if (!config || !config.palettes) {
+    attach(context, settings) {
+      const initialConfig = getAdminConfig(settings);
+      if (!initialConfig) {
         return;
       }
 
@@ -825,10 +850,11 @@
             return;
           }
 
-          let activeMode = config.defaultMode === 'dark' ? 'dark' : 'light';
+          let activeMode = initialConfig.defaultMode === 'dark' ? 'dark' : 'light';
 
           const sync = () => {
-            const palette = config.palettes[select.value];
+            const config = getAdminConfig();
+            const palette = config && config.palettes[select.value];
             if (!palette) {
               return;
             }
@@ -851,7 +877,8 @@
 
           if (contrastBtn) {
             contrastBtn.addEventListener('click', () => {
-              const palette = config.palettes[select.value];
+              const config = getAdminConfig();
+              const palette = config && config.palettes[select.value];
               if (palette) {
                 showContrastModal(palette, contrastBtn);
               }
@@ -860,7 +887,8 @@
 
           if (exportBtn) {
             exportBtn.addEventListener('click', () => {
-              const palette = config.palettes[select.value];
+              const config = getAdminConfig();
+              const palette = config && config.palettes[select.value];
               if (palette) {
                 showExportModal(palette, exportBtn);
               }
@@ -873,7 +901,8 @@
           );
           if (defaultSelect) {
             defaultSelect.addEventListener('change', () => {
-              if (config.palettes[defaultSelect.value]) {
+              const config = getAdminConfig();
+              if (config && config.palettes[defaultSelect.value]) {
                 select.value = defaultSelect.value;
                 sync();
               }
@@ -888,10 +917,11 @@
       once('coloration-row-preview', '[data-coloration-preview-palette]', context).forEach(
         (btn) => {
           btn.addEventListener('click', () => {
+            const config = getAdminConfig();
             const id = btn.dataset.colorationPreviewPalette;
             const section = document.querySelector('[data-coloration-preview-section]');
             const select = section?.querySelector('[data-coloration-preview-select]');
-            if (section && select && config.palettes[id]) {
+            if (section && select && config && config.palettes[id]) {
               if (section.tagName === 'DETAILS') {
                 section.open = true;
               }
@@ -907,7 +937,8 @@
       once('coloration-contrast-modal', '[data-coloration-open-contrast]', context).forEach(
         (btn) => {
           btn.addEventListener('click', () => {
-            const palette = config.palettes[btn.dataset.colorationOpenContrast];
+            const config = getAdminConfig();
+            const palette = config && config.palettes[btn.dataset.colorationOpenContrast];
             if (palette) {
               showContrastModal(palette, btn);
             }
@@ -919,7 +950,8 @@
       once('coloration-export-modal', '[data-coloration-open-export]', context).forEach(
         (btn) => {
           btn.addEventListener('click', () => {
-            const palette = config.palettes[btn.dataset.colorationOpenExport];
+            const config = getAdminConfig();
+            const palette = config && config.palettes[btn.dataset.colorationOpenExport];
             if (palette) {
               showExportModal(palette, btn);
             }
@@ -944,7 +976,8 @@
       once('coloration-catalog-modal', '[data-coloration-open-catalog]', context).forEach(
         (btn) => {
           btn.addEventListener('click', () => {
-            if (!btn.disabled) {
+            const config = getAdminConfig();
+            if (!btn.disabled && config) {
               showCatalogModal(config, btn);
             }
           });

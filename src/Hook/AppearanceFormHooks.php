@@ -195,7 +195,7 @@ final class AppearanceFormHooks {
     $staged = $form_state->get('coloration_staged_import');
     $stagedPalettes = $this->hydrateStagedPalettes($staged);
 
-    $form['#attached']['drupalSettings']['colorationAdmin'] = $this->buildAdminPayload(
+    $form['coloration_settings']['#attached']['drupalSettings']['colorationAdmin'] = $this->buildAdminPayload(
       $allPalettes,
       $stagedPalettes,
       $defaultPalette,
@@ -407,6 +407,12 @@ final class AppearanceFormHooks {
       'pack_name' => $result->packName,
       'used_default_semantic' => $result->usedDefaultSemantic,
     ]);
+    $firstStaged = array_key_first($staged);
+    if (is_string($firstStaged) && $firstStaged !== '') {
+      $userInput = $form_state->getUserInput();
+      $userInput['coloration_settings']['preview']['toolbar']['palette_wrap']['select'] = $firstStaged;
+      $form_state->setUserInput($userInput);
+    }
     $form_state->set(
       'coloration_status_message',
       (string) $this->formatPlural(
@@ -486,6 +492,9 @@ final class AppearanceFormHooks {
     }
     foreach ($addedIds as $addedId) {
       $userInput['coloration_settings']['palettes'][$addedId]['enabled'] = 1;
+    }
+    if ($addedIds !== []) {
+      $userInput['coloration_settings']['preview']['toolbar']['palette_wrap']['select'] = $addedIds[0];
     }
     $form_state->setUserInput($userInput);
 
@@ -573,6 +582,16 @@ final class AppearanceFormHooks {
         }
         else {
           unset($userInput['coloration_settings']['defaults']['default_palette']);
+        }
+      }
+      $submittedPreview = $userInput['coloration_settings']['preview']['toolbar']['palette_wrap']['select'] ?? NULL;
+      if ($submittedPreview === $paletteId || (is_string($submittedPreview) && !isset($remaining[$submittedPreview]))) {
+        $fallbackPreview = array_key_first($remaining);
+        if (is_string($fallbackPreview)) {
+          $userInput['coloration_settings']['preview']['toolbar']['palette_wrap']['select'] = $fallbackPreview;
+        }
+        else {
+          unset($userInput['coloration_settings']['preview']['toolbar']['palette_wrap']['select']);
         }
       }
       $form_state->setUserInput($userInput);
