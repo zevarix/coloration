@@ -41,7 +41,9 @@
   },
   "config": {
     "allow-plugins": {
+      "composer/installers": false,
       "dealerdirect/phpcodesniffer-composer-installer": true,
+      "drupal/core-composer-scaffold": false,
       "php-http/discovery": false,
       "phpstan/extension-installer": true,
       "symfony/runtime": false,

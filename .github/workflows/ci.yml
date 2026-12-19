@@ -121,7 +121,7 @@ jobs:
           BROWSERTEST_OUTPUT_DIRECTORY: '/tmp/drupal-ci/web/sites/simpletest/browser_output'
         run: |
           mkdir -p "$BROWSERTEST_OUTPUT_DIRECTORY"
-          php -S 127.0.0.1:8888 -t /tmp/drupal-ci/web /tmp/drupal-ci/web/.ht.router.php >/tmp/drupal-ci/server.log 2>&1 &
+          sh -c 'cd /tmp/drupal-ci/web && exec php -S 127.0.0.1:8888 .ht.router.php' >/tmp/drupal-ci/server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           for _ in $(seq 1 30); do
@@ -173,7 +173,7 @@ jobs:
             "drush/drush:^13"
           ln -s "${{ github.workspace }}" /tmp/drupal-a11y/web/themes/custom/coloration
           vendor/bin/drush site:install minimal \
-            --db-url=sqlite://sites/default/files/.ht.sqlite \
+            --db-url=sqlite:///tmp/drupal-a11y/a11y.sqlite \
             --site-name="Coloration A11y" \
             --yes
           vendor/bin/drush theme:enable coloration --yes
@@ -185,8 +185,8 @@ jobs:
           COLORATION_BASE_URL: 'http://127.0.0.1:8888'
         run: |
           npm install --ignore-scripts
-          npx playwright install chromium
-          php -S 127.0.0.1:8888 -t /tmp/drupal-a11y/web /tmp/drupal-a11y/web/.ht.router.php >/tmp/drupal-a11y/server.log 2>&1 &
+          npx playwright install --with-deps chromium
+          sh -c 'cd /tmp/drupal-a11y/web && exec php -S 127.0.0.1:8888 .ht.router.php' >/tmp/drupal-a11y/server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           for _ in $(seq 1 30); do
