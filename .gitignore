@@ -5,4 +5,5 @@ package-lock.json
 .phpunit.result.cache
 playwright-report/
 test-results/
+*.sarif
 .DS_Store

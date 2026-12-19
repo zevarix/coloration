@@ -8,7 +8,8 @@
     "package-lock.json",
     "palettes/*.json",
     "playwright-report/**",
-    "test-results/**"
+    "test-results/**",
+    "*.sarif"
   ],
   "words": [
     "actionlint",
