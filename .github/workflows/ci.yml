@@ -101,7 +101,7 @@ jobs:
           composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
           composer config allow-plugins.phpstan/extension-installer true
           composer config allow-plugins.php-http/discovery false
-          composer config allow-plugins.symfony/runtime false
+          composer config allow-plugins.symfony/runtime true
           composer config allow-plugins.tbachert/spi false
           composer config --json extra.drupal-scaffold '{"locations":{"web-root":"web/"}}'
           # shellcheck disable=SC2016
@@ -167,7 +167,7 @@ jobs:
           composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
           composer config allow-plugins.phpstan/extension-installer true
           composer config allow-plugins.php-http/discovery false
-          composer config allow-plugins.symfony/runtime false
+          composer config allow-plugins.symfony/runtime true
           composer config allow-plugins.tbachert/spi false
           composer config --json extra.drupal-scaffold '{"locations":{"web-root":"web/"}}'
           # shellcheck disable=SC2016

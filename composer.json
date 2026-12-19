@@ -47,7 +47,7 @@
       "drupal/core-composer-scaffold": false,
       "php-http/discovery": false,
       "phpstan/extension-installer": true,
-      "symfony/runtime": false,
+      "symfony/runtime": true,
       "tbachert/spi": false
     },
     "sort-packages": true
