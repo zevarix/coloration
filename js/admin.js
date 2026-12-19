@@ -214,7 +214,7 @@
           });
 
     openModal(
-      Drupal.t('WCAG 2.2 contrast — @label', { '@label': palette.label }),
+      Drupal.t('WCAG 2.2 contrast: @label', { '@label': palette.label }),
       subtitle,
       grid,
       trigger,
@@ -292,7 +292,7 @@
     wrap.append(toolbar, pre);
 
     openModal(
-      Drupal.t('Export Zevarix Themes JSON — @label', {
+      Drupal.t('Export Zevarix Themes JSON: @label', {
         '@label': palette.label,
       }),
       Drupal.t('Compatible with zevarix/themes Workbench and any Coloration site.'),

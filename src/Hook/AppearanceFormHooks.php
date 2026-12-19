@@ -783,7 +783,7 @@ final class AppearanceFormHooks {
           '#type' => 'html_tag',
           '#tag' => 'div',
           '#attributes' => ['class' => ['coloration-admin-meta']],
-          'text' => ['#plain_text' => sprintf('%s — %s', $id, (string) $originLabel)],
+          'text' => ['#plain_text' => sprintf('%s · %s', $id, (string) $originLabel)],
         ],
       ];
       if ($palette->inspiration !== NULL) {
