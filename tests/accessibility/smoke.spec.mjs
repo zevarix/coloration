@@ -60,7 +60,12 @@ test.describe('Coloration WCAG 2.2 AA & Appearance Smoke', () => {
     });
 
     const page = await context.newPage();
+    const pageErrors = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
     await page.goto('/');
+    expect(pageErrors, 'No uncaught page errors when localStorage throws').toEqual(
+      [],
+    );
     await page.locator('[data-zevarix-mode="dark"]').first().click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });

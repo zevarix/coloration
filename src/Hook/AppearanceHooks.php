@@ -10,6 +10,7 @@ use Drupal\coloration\Palette\PaletteRepository;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\Render\Markup;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\Core\Theme\ActiveTheme;
@@ -110,7 +111,7 @@ final class AppearanceHooks {
         [
           '#type' => 'html_tag',
           '#tag' => 'script',
-          '#value' => $this->buildBootstrapScript(),
+          '#value' => Markup::create($this->buildBootstrapScript()),
           '#weight' => -100,
         ],
         'coloration_appearance_bootstrap',
@@ -128,7 +129,7 @@ final class AppearanceHooks {
         [
           '#type' => 'html_tag',
           '#tag' => 'style',
-          '#value' => $css,
+          '#value' => Markup::create($css),
           '#weight' => -90,
           '#attributes' => ['data-coloration-tokens' => ''],
         ],
@@ -298,7 +299,7 @@ final class AppearanceHooks {
    * Returns the compact, zero-dependency synchronous anti-FOUC boot script.
    */
   private function buildBootstrapScript(): string {
-    return '(()=>{const r=document.documentElement,d=r.dataset,k=d.storagePrefix||"coloration";let m=d.themePreference||"system",p=d.coloration;try{if(d.themeSwitch==="1"){const sm=localStorage.getItem(k+":mode");if(sm==="light"||sm==="dark"||sm==="system")m=sm;}if(d.colorationChoices){const sp=localStorage.getItem(k+":coloration");if(sp&&d.colorationChoices.split(" ").includes(sp))p=sp;}}catch(e){}d.themePreference=m;d.theme=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;if(p)d.coloration=p;})();';
+    return '(function(){var r=document.documentElement,d=r.dataset,k=d.storagePrefix||"coloration",m=d.themePreference||"system",p=d.coloration;try{if(d.themeSwitch==="1"){var sm=localStorage.getItem(k+":mode");if(sm==="light"||sm==="dark"||sm==="system")m=sm;}if(d.colorationChoices){var sp=localStorage.getItem(k+":coloration");if(sp&&d.colorationChoices.split(" ").indexOf(sp)!==-1)p=sp;}}catch(e){}d.themePreference=m;d.theme=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;if(p)d.coloration=p;})();';
   }
 
 }

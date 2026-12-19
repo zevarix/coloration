@@ -40,7 +40,9 @@ final class ColorationInstallationTest extends BrowserTestBase {
     $assert->elementAttributeContains('css', 'html', 'data-theme-switch', '1');
     $assert->elementAttributeContains('css', 'html', 'data-coloration-choices', 'slate');
 
-    // Inline serialized palette tokens and generated aliases exist in <head>.
+    // Inline serialized palette tokens and unescaped boot script exist in head.
+    $assert->responseContains('<script>(function(){var r=document.documentElement');
+    $assert->responseNotContains('&amp;&amp;window.matchMedia');
     $assert->responseContains('data-coloration-tokens');
     $assert->responseContains('--ground:#e9eef1');
     $assert->responseContains('--accent:var(--ink)');
