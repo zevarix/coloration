@@ -1155,10 +1155,7 @@ final class AppearanceFormHooks {
         'staged' => isset($stagedPalettes[$id]) && !isset($allPalettes[$id]),
         'light' => $palette->light,
         'dark' => $palette->dark,
-        'semantic' => [
-          'light' => $palette->semanticLight,
-          'dark' => $palette->semanticDark,
-        ],
+        'semantic' => $palette->semantic,
         'pop' => $palette->pop,
         'contrast' => $summary,
         'exportJson' => $this->exporter->exportSinglePaletteJson($palette),
