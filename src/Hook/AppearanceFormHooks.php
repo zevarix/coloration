@@ -191,11 +191,30 @@ final class AppearanceFormHooks {
       ];
     }
 
+    $allowRemoteCatalog = (bool) ($settings['allow_remote_catalog'] ?? FALSE);
+    $staged = $form_state->get('coloration_staged_import');
+    $stagedPalettes = $this->hydrateStagedPalettes($staged);
+
+    $form['#attached']['drupalSettings']['colorationAdmin'] = $this->buildAdminPayload(
+      $allPalettes,
+      $stagedPalettes,
+      $defaultPalette,
+      PaletteRepository::normalizeMode($settings['default_mode'] ?? 'system'),
+      $allowRemoteCatalog,
+    );
+
     $this->buildSiteDefaultsSection(
       $form['coloration_settings'],
       $settings,
       $allPalettes,
       $defaultPalette,
+    );
+    $this->buildLivePreviewSection(
+      $form['coloration_settings'],
+      $allPalettes,
+      $stagedPalettes,
+      $defaultPalette,
+      PaletteRepository::normalizeMode($settings['default_mode'] ?? 'system'),
     );
     $this->buildPalettesTableSection(
       $form['coloration_settings'],
@@ -208,6 +227,7 @@ final class AppearanceFormHooks {
       $form['coloration_settings'],
       $form_state,
       $allPalettes,
+      $allowRemoteCatalog,
     );
   }
 
@@ -302,11 +322,14 @@ final class AppearanceFormHooks {
       $defaultPalette = $enabledIds[0];
     }
 
+    $importValues = is_array($values['import'] ?? NULL) ? $values['import'] : [];
+
     $zevarix = [
       'default_mode' => PaletteRepository::normalizeMode($defaults['default_mode'] ?? 'system'),
       'allow_visitor_mode_switch' => (bool) ($defaults['allow_visitor_mode_switch'] ?? TRUE),
       'default_palette' => $defaultPalette,
       'allow_visitor_palette_switch' => (bool) ($defaults['allow_visitor_palette_switch'] ?? TRUE),
+      'allow_remote_catalog' => (bool) ($importValues['allow_remote_catalog'] ?? FALSE),
       'enabled_palettes' => $enabledIds,
       'custom_palettes' => $cleanCustom,
     ];
@@ -720,7 +743,6 @@ final class AppearanceFormHooks {
       };
 
       $summary = $this->contrastAdvisor->summarize($palette);
-      $exportJson = $this->exporter->exportSinglePaletteJson($palette);
 
       $row = [
         '#attributes' => ['class' => ['draggable']],
@@ -755,25 +777,31 @@ final class AppearanceFormHooks {
       }
 
       $row['swatches'] = $this->buildSwatchPreview($palette);
-      $row['contrast'] = $this->buildContrastDetails($palette, $summary);
+      $row['contrast'] = $this->buildContrastTrigger($palette, $summary);
       $row['actions'] = [
+        '#type' => 'container',
+        '#attributes' => ['class' => ['coloration-row-actions']],
+        'preview' => [
+          '#type' => 'html_tag',
+          '#tag' => 'button',
+          '#value' => $this->t('Preview'),
+          '#attributes' => [
+            'type' => 'button',
+            'class' => ['button', 'button--small', 'coloration-action-btn'],
+            'data-coloration-preview-palette' => $id,
+            'aria-label' => (string) $this->t('Preview @label palette', ['@label' => $palette->label]),
+          ],
+        ],
         'export' => [
-          '#type' => 'details',
-          '#title' => $this->t('Export JSON'),
-          '#open' => FALSE,
-          'json' => [
-            '#type' => 'html_tag',
-            '#tag' => 'pre',
-            '#attributes' => [
-              'class' => ['coloration-export-json'],
-              'tabindex' => '0',
-              'aria-label' => (string) $this->t('Zevarix Themes v2.0.0 JSON for @label', ['@label' => $palette->label]),
-            ],
-            'code' => [
-              '#type' => 'html_tag',
-              '#tag' => 'code',
-              'text' => ['#plain_text' => $exportJson],
-            ],
+          '#type' => 'html_tag',
+          '#tag' => 'button',
+          '#value' => $this->t('Export JSON'),
+          '#attributes' => [
+            'type' => 'button',
+            'class' => ['button', 'button--small', 'coloration-action-btn'],
+            'data-coloration-open-export' => $id,
+            'aria-haspopup' => 'dialog',
+            'aria-label' => (string) $this->t('Export @label JSON', ['@label' => $palette->label]),
           ],
         ],
       ];
@@ -817,11 +845,14 @@ final class AppearanceFormHooks {
    *   Current form state.
    * @param array<string, PaletteDefinition> $allPalettes
    *   Existing palettes for collision detection.
+   * @param bool $allowRemoteCatalog
+   *   Whether the browser-side Zevarix Themes catalog importer is opted in.
    */
   private function buildImportSection(
     array &$container,
     FormStateInterface $form_state,
     array $allPalettes,
+    bool $allowRemoteCatalog,
   ): void {
     $staged = $form_state->get('coloration_staged_import');
     $hasStaged = is_array($staged) && is_array($staged['palettes'] ?? NULL) && $staged['palettes'] !== [];
@@ -829,8 +860,31 @@ final class AppearanceFormHooks {
     $container['import'] = [
       '#type' => 'details',
       '#title' => $this->t('Import Zevarix Themes JSON palette'),
-      '#description' => $this->t('Paste or upload any Zevarix Themes v2.0.0 single-palette Workbench export (*.themes.json) or multi-palette collection pack (themes.json). Validated offline in PHP with zero external requests.'),
+      '#description' => $this->t('Paste or upload any Zevarix Themes v2.0.0 single-palette Workbench export (*.themes.json) or multi-palette collection pack (themes.json). Validated offline in PHP with zero server-side external requests.'),
       '#open' => $hasStaged || !empty($form_state->get('coloration_import_errors')),
+    ];
+    $container['import']['allow_remote_catalog'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Enable Zevarix Themes online catalog browser'),
+      '#description' => $this->t('Optional. When checked, lets your browser fetch the live catalog from themes.zevarix.com (or GitHub) to browse and stage new palettes without a theme update. Once imported, palettes are stored locally in Drupal config for 100% offline runtime.'),
+      '#default_value' => $allowRemoteCatalog,
+      '#attributes' => ['data-coloration-remote-toggle' => ''],
+    ];
+    $container['import']['remote_catalog_bar'] = [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['coloration-catalog-bar']],
+      'browse' => [
+        '#type' => 'html_tag',
+        '#tag' => 'button',
+        '#value' => $this->t('Browse Zevarix Themes catalog'),
+        '#attributes' => array_filter([
+          'type' => 'button',
+          'class' => ['button', 'button--small', 'coloration-catalog-trigger'],
+          'data-coloration-open-catalog' => '',
+          'aria-haspopup' => 'dialog',
+          'disabled' => $allowRemoteCatalog ? NULL : 'disabled',
+        ], static fn(mixed $val): bool => $val !== NULL),
+      ],
     ];
     $container['import']['json_file'] = [
       '#type' => 'file',
@@ -843,6 +897,7 @@ final class AppearanceFormHooks {
       '#title' => $this->t('Or paste Zevarix Themes JSON'),
       '#rows' => 6,
       '#attributes' => [
+        'data-coloration-json-input' => '',
         'placeholder' => '{"version":"1.0.0","name":"custom-colorations","defaultColoration":"my-palette","defaultTheme":"light","semantic":{...},"colorations":[...]}',
       ],
     ];
@@ -857,6 +912,7 @@ final class AppearanceFormHooks {
         'callback' => static::class . ':ajaxRefresh',
         'wrapper' => self::WRAPPER_ID,
       ],
+      '#attributes' => ['data-coloration-inspect-submit' => ''],
     ];
 
     if ($hasStaged) {
@@ -995,7 +1051,7 @@ final class AppearanceFormHooks {
   }
 
   /**
-   * Builds a non-blocking WCAG 2.2 contrast advisory details widget.
+   * Builds a compact modal trigger button for the WCAG 2.2 contrast audit.
    *
    * @param \Drupal\coloration\Palette\PaletteDefinition $palette
    *   Evaluated palette.
@@ -1005,8 +1061,9 @@ final class AppearanceFormHooks {
    * @return array<string, mixed>
    *   Render array for the contrast column.
    */
-  private function buildContrastDetails(PaletteDefinition $palette, array $summary): array {
-    $badgeText = $summary['advisories'] === 0
+  private function buildContrastTrigger(PaletteDefinition $palette, array $summary): array {
+    $hasAdvisories = $summary['advisories'] > 0;
+    $badgeText = !$hasAdvisories
       ? $this->t('@passed/@total AA', [
         '@passed' => $summary['passed_aa'],
         '@total' => $summary['total'],
@@ -1017,32 +1074,243 @@ final class AppearanceFormHooks {
         '@adv' => $summary['advisories'],
       ]);
 
-    $rows = [];
-    foreach (PaletteConstants::MODES as $mode) {
-      foreach ($summary['details'][$mode] as $item) {
-        $rows[] = [
-          ucfirst($mode),
-          $item['label'] . ' (' . $item['foreground_token'] . ' / ' . $item['background_token'] . ')',
-          $item['formatted'],
-          $item['level'],
-        ];
+    $classes = ['button', 'button--small', 'coloration-contrast-trigger'];
+    $classes[] = $hasAdvisories ? 'coloration-contrast-trigger--warn' : 'coloration-contrast-trigger--pass';
+
+    return [
+      '#type' => 'html_tag',
+      '#tag' => 'button',
+      '#value' => $badgeText,
+      '#attributes' => [
+        'type' => 'button',
+        'class' => $classes,
+        'data-coloration-open-contrast' => $palette->id,
+        'aria-haspopup' => 'dialog',
+        'aria-label' => (string) $this->t('Inspect WCAG 2.2 contrast details for @label (@summary)', [
+          '@label' => $palette->label,
+          '@summary' => (string) $badgeText,
+        ]),
+      ],
+    ];
+  }
+
+  /**
+   * Hydrates PaletteDefinition instances for any currently staged import items.
+   *
+   * @param mixed $staged
+   *   Staged import structure from form state.
+   *
+   * @return array<string, PaletteDefinition>
+   *   Map of staged palette ID => definition.
+   */
+  private function hydrateStagedPalettes(mixed $staged): array {
+    if (!is_array($staged) || !is_array($staged['palettes'] ?? NULL)) {
+      return [];
+    }
+    $result = [];
+    foreach ($staged['palettes'] as $id => $raw) {
+      if (!is_array($raw)) {
+        continue;
       }
+      $definition = PaletteDefinition::fromConfigArray((string) $id, $raw, 'staged');
+      if ($definition !== NULL) {
+        $result[$definition->id] = $definition;
+      }
+    }
+    return $result;
+  }
+
+  /**
+   * Serializes read-only palette metadata for admin modals and live preview.
+   *
+   * @param array<string, PaletteDefinition> $allPalettes
+   *   Discovered bundled and imported palettes.
+   * @param array<string, PaletteDefinition> $stagedPalettes
+   *   Staged unsaved palettes from the importer.
+   * @param string $defaultPalette
+   *   Current default palette ID.
+   * @param string $defaultMode
+   *   Current default mode ('system', 'light', or 'dark').
+   * @param bool $allowRemoteCatalog
+   *   Whether the browser-side Zevarix Themes catalog importer is opted in.
+   *
+   * @return array<string, mixed>
+   *   Payload attached under drupalSettings.colorationAdmin.
+   */
+  private function buildAdminPayload(
+    array $allPalettes,
+    array $stagedPalettes,
+    string $defaultPalette,
+    string $defaultMode,
+    bool $allowRemoteCatalog,
+  ): array {
+    $palettesData = [];
+    $combined = $allPalettes + $stagedPalettes;
+    foreach ($combined as $id => $palette) {
+      $summary = $this->contrastAdvisor->summarize($palette);
+      $palettesData[$id] = [
+        'id' => $palette->id,
+        'label' => $palette->label,
+        'inspiration' => $palette->inspiration ?? '',
+        'staged' => isset($stagedPalettes[$id]) && !isset($allPalettes[$id]),
+        'light' => $palette->light,
+        'dark' => $palette->dark,
+        'semantic' => [
+          'light' => $palette->semanticLight,
+          'dark' => $palette->semanticDark,
+        ],
+        'pop' => $palette->pop,
+        'contrast' => $summary,
+        'exportJson' => $this->exporter->exportSinglePaletteJson($palette),
+      ];
     }
 
     return [
+      'palettes' => $palettesData,
+      'defaultPalette' => $defaultPalette,
+      'defaultMode' => $defaultMode === 'dark' ? 'dark' : 'light',
+      'allowRemoteCatalog' => $allowRemoteCatalog,
+      'catalogUrls' => [
+        'https://themes.zevarix.com/catalog.json',
+        'https://raw.githubusercontent.com/zevarix/themes/main/catalog.json',
+      ],
+      'rawBaseUrl' => 'https://raw.githubusercontent.com/zevarix/themes/main/',
+    ];
+  }
+
+  /**
+   * Builds the isolated "one of everything" live palette specimen preview.
+   *
+   * @param array<string, mixed> $container
+   *   Parent coloration_settings render array.
+   * @param array<string, PaletteDefinition> $allPalettes
+   *   All discovered palettes.
+   * @param array<string, PaletteDefinition> $stagedPalettes
+   *   Any newly staged unsaved palettes.
+   * @param string $defaultPalette
+   *   Default palette ID.
+   * @param string $defaultMode
+   *   Default appearance mode.
+   */
+  private function buildLivePreviewSection(
+    array &$container,
+    array $allPalettes,
+    array $stagedPalettes,
+    string $defaultPalette,
+    string $defaultMode,
+  ): void {
+    $combined = $allPalettes + $stagedPalettes;
+    if ($combined === []) {
+      return;
+    }
+
+    $options = [];
+    foreach ($combined as $id => $palette) {
+      $suffix = isset($stagedPalettes[$id]) && !isset($allPalettes[$id])
+        ? ' [' . $this->t('staged') . ']'
+        : '';
+      $options[$id] = $palette->label . $suffix;
+    }
+    $initialMode = $defaultMode === 'dark' ? 'dark' : 'light';
+
+    $container['preview'] = [
       '#type' => 'details',
-      '#title' => $badgeText,
-      '#open' => FALSE,
-      'table' => [
-        '#type' => 'table',
-        '#caption' => $this->t('WCAG 2.2 contrast advisories for @label', ['@label' => $palette->label]),
-        '#header' => [
-          $this->t('Mode'),
-          $this->t('Token pair'),
-          $this->t('Ratio'),
-          $this->t('Rating'),
+      '#title' => $this->t('Live palette preview'),
+      '#description' => $this->t('Preview one of every interface surface, control, card, table, code block, pop swatch, and semantic alert using any enabled or staged palette before saving.'),
+      '#open' => TRUE,
+      '#attributes' => [
+        'class' => ['coloration-preview-details'],
+        'data-coloration-preview-section' => '',
+      ],
+    ];
+
+    $container['preview']['toolbar'] = [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['coloration-preview-toolbar']],
+      'palette_wrap' => [
+        '#type' => 'container',
+        '#attributes' => ['class' => ['coloration-preview-control']],
+        'label' => [
+          '#type' => 'html_tag',
+          '#tag' => 'label',
+          '#value' => $this->t('Preview palette'),
+          '#attributes' => ['for' => 'coloration-preview-palette-select'],
         ],
-        '#rows' => $rows,
+        'select' => [
+          '#type' => 'select',
+          '#options' => $options,
+          '#default_value' => isset($options[$defaultPalette]) ? $defaultPalette : (string) array_key_first($options),
+          '#attributes' => [
+            'id' => 'coloration-preview-palette-select',
+            'data-coloration-preview-select' => '',
+          ],
+        ],
+      ],
+      'mode_group' => [
+        '#type' => 'container',
+        '#attributes' => [
+          'class' => ['coloration-preview-modes'],
+          'role' => 'group',
+          'aria-label' => (string) $this->t('Preview color mode'),
+        ],
+        'light' => [
+          '#type' => 'html_tag',
+          '#tag' => 'button',
+          '#value' => $this->t('Light'),
+          '#attributes' => [
+            'type' => 'button',
+            'class' => ['button', 'button--small', 'coloration-preview-mode-btn'],
+            'data-coloration-preview-mode' => 'light',
+            'aria-pressed' => $initialMode === 'light' ? 'true' : 'false',
+          ],
+        ],
+        'dark' => [
+          '#type' => 'html_tag',
+          '#tag' => 'button',
+          '#value' => $this->t('Dark'),
+          '#attributes' => [
+            'type' => 'button',
+            'class' => ['button', 'button--small', 'coloration-preview-mode-btn'],
+            'data-coloration-preview-mode' => 'dark',
+            'aria-pressed' => $initialMode === 'dark' ? 'true' : 'false',
+          ],
+        ],
+      ],
+      'actions' => [
+        '#type' => 'container',
+        '#attributes' => ['class' => ['coloration-preview-actions']],
+        'contrast' => [
+          '#type' => 'html_tag',
+          '#tag' => 'button',
+          '#value' => $this->t('Inspect WCAG contrast'),
+          '#attributes' => [
+            'type' => 'button',
+            'class' => ['button', 'button--small'],
+            'data-coloration-preview-contrast' => '',
+            'aria-haspopup' => 'dialog',
+          ],
+        ],
+        'export' => [
+          '#type' => 'html_tag',
+          '#tag' => 'button',
+          '#value' => $this->t('Export JSON'),
+          '#attributes' => [
+            'type' => 'button',
+            'class' => ['button', 'button--small'],
+            'data-coloration-preview-export' => '',
+            'aria-haspopup' => 'dialog',
+          ],
+        ],
+      ],
+    ];
+
+    // Isolated specimen host populated cleanly by js/admin.js using DOM APIs.
+    $container['preview']['specimen'] = [
+      '#type' => 'container',
+      '#attributes' => [
+        'class' => ['coloration-specimen-host'],
+        'data-coloration-specimen' => '',
+        'aria-live' => 'polite',
       ],
     ];
   }

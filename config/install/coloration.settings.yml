@@ -4,6 +4,7 @@ zevarix:
   allow_visitor_mode_switch: true
   default_palette: slate
   allow_visitor_palette_switch: true
+  allow_remote_catalog: false
   enabled_palettes:
     - slate
     - brushed-aluminum

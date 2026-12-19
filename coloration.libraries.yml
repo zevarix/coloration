@@ -15,3 +15,9 @@ appearance_admin:
   css:
     theme:
       css/admin.css: {}
+  js:
+    js/admin.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - core/once

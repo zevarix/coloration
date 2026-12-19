@@ -251,6 +251,9 @@ coloration.settings:
         allow_visitor_palette_switch:
           type: boolean
           label: 'Allow visitors to switch palettes'
+        allow_remote_catalog:
+          type: boolean
+          label: 'Enable Zevarix Themes online catalog browser'
         enabled_palettes:
           type: sequence
           label: 'Enabled palettes (in display order)'

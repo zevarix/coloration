@@ -22,7 +22,7 @@ variables:
   _CSPELL_ALLOW_FAILURE: '0'
 
   # Project dictionary words (kept strictly synchronized with .cspell.json).
-  _CSPELL_WORDS: 'actionlint analyse atag autowiring behat coloration colorations contentinfo dealerdirect drupalcode drush dtcg endfor focusable fouc gitleaks klockmann langcode mglaman oklch pathlib peder phpcbf phpcodesniffer phpcs phpstan phpunit rrggbb sonoran srgb subtheme subthemes symfony tabindex tabledrag tbachert topbar travertine unlayered verdigris viewports vincentlanglet wcag zevarix'
+  _CSPELL_WORDS: 'actionlint analyse atag autowiring behat coloration colorations contentinfo dealerdirect drupalcode drush dtcg endfor focusable fouc gitleaks klockmann labelledby langcode mglaman nums oklch pathlib peder phpcbf phpcodesniffer phpcs phpstan phpunit rrggbb sonoran srgb subtheme subthemes symfony tabindex tabledrag tbachert topbar travertine unlayered verdigris viewports vincentlanglet wcag zevarix'
 
   # Run full PHPUnit suite (Unit + Functional).
   _PHPUNIT_CONCURRENT: '1'

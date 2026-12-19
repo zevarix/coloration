@@ -66,10 +66,16 @@ final class ColorationInstallationTest extends BrowserTestBase {
     $this->assertSession()->statusCodeEquals(200);
     $this->assertSession()->pageTextNotContains('Coloration & Zevarix Themes palettes');
 
-    // Coloration theme settings page loads cleanly.
+    // Coloration theme settings page loads cleanly with live preview, modal
+    // triggers, and offline-by-default catalog browser toggle.
     $this->drupalGet('admin/appearance/settings/coloration');
     $this->assertSession()->statusCodeEquals(200);
     $this->assertSession()->pageTextContains('Coloration & Zevarix Themes palettes');
+    $this->assertSession()->pageTextContains('Live palette preview');
+    $this->assertSession()->elementExists('css', '[data-coloration-open-contrast="slate"]');
+    $this->assertSession()->elementExists('css', '[data-coloration-open-export="slate"]');
+    $this->assertSession()->elementExists('css', '[data-coloration-preview-palette="slate"]');
+    $this->assertSession()->checkboxNotChecked('coloration_settings[import][allow_remote_catalog]');
 
     // Prepare a valid custom single-palette Zevarix Themes JSON payload with
     // HTML tags in label and inspiration to prove plain-text escaping (M-1).
