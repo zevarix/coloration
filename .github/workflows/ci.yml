@@ -76,8 +76,8 @@ jobs:
             drupal: '^11.5'
             experimental: false
           - php: '8.5'
-            drupal: '^12.0@dev'
-            experimental: true
+            drupal: '^12.0'
+            experimental: false
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -103,10 +103,11 @@ jobs:
           composer config allow-plugins.php-http/discovery false
           composer config allow-plugins.symfony/runtime true
           composer config allow-plugins.tbachert/spi false
+          composer config --json preferred-install '{"drupal/core":"source","*":"dist"}'
           composer config --json extra.drupal-scaffold '{"locations":{"web-root":"web/"}}'
           # shellcheck disable=SC2016
           composer config --json extra.installer-paths '{"web/core":["type:drupal-core"],"web/modules/contrib/{$name}":["type:drupal-module"],"web/themes/contrib/{$name}":["type:drupal-theme"]}'
-          composer require --no-interaction --prefer-dist \
+          composer require --no-interaction \
             "composer/installers:^2.0" \
             "drupal/core-recommended:${{ matrix.drupal }}" \
             "drupal/core-composer-scaffold:${{ matrix.drupal }}" \
