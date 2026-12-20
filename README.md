@@ -94,11 +94,11 @@ npm run check
 ## Licensing and Third-Party Attribution
 
 - Coloration PHP, Twig, CSS, JavaScript, and configuration files are licensed
-  under **GPL-2.0-or-later**.
+  under **GPL-2.0-or-later** (Drupal.org release packaging injects `LICENSE.txt`
+  automatically on published archives).
 - Bundled starter palettes in `palettes/starter.themes.json` are redistributed
   verbatim from [Zevarix Themes](https://github.com/zevarix/themes) (`v2.0.0`)
-  under the **MIT License** (see `LICENSE.txt`, `palettes/LICENSE`, and
-  `palettes/CREDITS.md`).
+  under the **MIT License** (see `palettes/LICENSE` and `palettes/CREDITS.md`).
 
 
 ## Maintainers
