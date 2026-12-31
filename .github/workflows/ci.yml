@@ -162,7 +162,9 @@ jobs:
         run: |
           mkdir -p /tmp/drupal-a11y/web/themes/custom
           cd /tmp/drupal-a11y
-          composer init --no-interaction --stability=stable
+          composer init --no-interaction --stability=dev
+          composer config minimum-stability dev
+          composer config prefer-stable true
           composer config allow-plugins.composer/installers true
           composer config allow-plugins.drupal/core-composer-scaffold true
           composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
